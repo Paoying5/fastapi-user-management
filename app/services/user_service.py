@@ -27,18 +27,21 @@ class UserService:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        role: str | None = None,
     ) -> tuple[list[User], int]:
         users = (
             self.repository.get_all(
                 limit=limit,
                 offset=offset,
                 search=search,
+                role=role,
             )
         )
 
         total = (
             self.repository.count(
-                search=search
+                search=search,
+                role=role
             )
         )
 

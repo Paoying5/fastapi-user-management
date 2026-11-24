@@ -284,3 +284,62 @@ def test_create_post_invalid_title(client):
 
     assert response.status_code == 422
 
+def test_public_post_list_only_published(user_client):
+    # Create published post
+    published = user_client.post(
+        "/posts/",
+        json={
+            "title": "Public Article",
+            "status": "published",
+        },
+    )
+    assert published.status_code == 201
+
+    # Create draft post
+    draft = user_client.post(
+        "/posts/",
+        json={
+            "title": "Private Draft",
+            "status": "draft",
+        },
+    )
+    assert draft.status_code == 201
+
+    # Remove authentication
+    user_client.headers.pop("Authorization", None)
+
+    # Guest accesses the public list
+    response = user_client.get("/posts/")
+
+    assert response.status_code == 200
+
+    returned_ids = {
+        post["id"]
+        for post in response.json()
+    }
+
+    assert published.json()["id"] in returned_ids
+    assert draft.json()["id"] not in returned_ids
+
+    # Pagination must not count hidden drafts
+    assert response.headers["X-Total-Count"] == "1"
+
+
+def test_public_cannot_read_draft_by_id(user_client):
+    draft = user_client.post(
+        "/posts/",
+        json={
+            "title": "Private Draft",
+            "status": "draft",
+        },
+    )
+
+    assert draft.status_code == 201
+    post_id = draft.json()["id"]
+
+    # Guest must not access a private draft
+    user_client.headers.pop("Authorization", None)
+
+    response = user_client.get(f"/posts/{post_id}")
+
+    assert response.status_code == 404

@@ -25,6 +25,7 @@ class UserRepository:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        role: str | None = None,
     ) -> list[User]:
         statement = (
             select(User)
@@ -53,6 +54,11 @@ class UserRepository:
                 )
             )
 
+        if role is not None:
+            statement = statement.where(
+                User.role == role
+            )
+
         statement = (
             statement
             .order_by(
@@ -71,6 +77,7 @@ class UserRepository:
     def count(
         self,
         search: str = "",
+        role: str | None = None,
     ) -> int:
         statement = (
             select(
@@ -97,6 +104,11 @@ class UserRepository:
                 )
             )
 
+        if role is not None:
+            statement = statement.where(
+                User.role == role
+            )
+
         result = self.db.scalar(
             statement
         )
@@ -104,6 +116,7 @@ class UserRepository:
         return int(
             result or 0
         )
+
 
     def get_by_id(
         self,

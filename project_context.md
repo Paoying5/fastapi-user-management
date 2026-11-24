@@ -5,18 +5,18 @@
 ## Snapshot Metadata
 
 - **Project:** `fastapi-user-management`
-- **Generated at:** `2026-11-08T22:16:57+07:00`
-- **Candidate files discovered:** 161
-- **Files included:** 113
-- **Files omitted:** 48
-- **Original size of included files:** 337,005 bytes
-- **Source content included:** 349,715 characters
+- **Generated at:** `2026-11-19T20:25:56+07:00`
+- **Candidate files discovered:** 169
+- **Files included:** 112
+- **Files omitted:** 57
+- **Original size of included files:** 337,235 bytes
+- **Source content included:** 349,886 characters
 - **Secret-like values redacted:** 87
 - **Files truncated:** 0
 - **Maximum source-content budget:** 350,000 characters
 
 Git branch: `main`  
-Git commit: `ee32397`
+Git commit: `7ce01ee`
 
 ## Instructions for the AI Assistant
 
@@ -77,7 +77,11 @@ Files are ordered by relevance: configuration and entry points, core application
 - `sql/analytics/04_business_questions.sql` (6,997 bytes; priority 1)
 - `sql/analytics/05_window_functions.sql` (7,437 bytes; priority 1)
 - `sql/analytics/06_sql_practice_basics.sql` (1,313 bytes; priority 1)
-- `sql/analytics/07_sql_fundamentals_practice.sql` (259 bytes; priority 1)
+- `sql/analytics/07_sql_fundamentals_practice.sql` (1,419 bytes; priority 1)
+- `sql/analytics/08_select_filter_sort_solutions.sql` (1,169 bytes; priority 1)
+- `sql/analytics/09_aggregation_group_by_solutions.sql` (869 bytes; priority 1)
+- `sql/analytics/10_productional.sql` (1,416 bytes; priority 1)
+- `sql/analytics/11.sql` (4,658 bytes; priority 1)
 - `tests/__init__.py` (0 bytes; priority 2)
 - `tests/api/test_analytics.py` (1,953 bytes; priority 2)
 - `tests/api/test_auth.py` (3,791 bytes; priority 2)
@@ -193,17 +197,26 @@ Files are ordered by relevance: configuration and entry points, core application
 - `docs/diary/2026-10-19-to-2026-11-01-retrospective.md` (15,054 bytes; priority 4)
 - `docs/diary/2026-11-01-documentation-audit.md` (13,568 bytes; priority 4)
 - `docs/diary/2026-11-01-project-summary.md` (8,000 bytes; priority 4)
+- `docs/diary/2026-11-02-to-2026-11-07-study-pause.md` (1,462 bytes; priority 4)
+- `docs/diary/2026-11-02-to-2026-11-08-sql-weekly-summary.md` (4,618 bytes; priority 4)
+- `docs/diary/2026-11-08-sql-practice-resumption.md` (7,075 bytes; priority 4)
+- `docs/diary/2026-11-09-to-2026-11-15-sql-practice-planning.md` (2,828 bytes; priority 4)
 - `docs/mentor/development-notes.md` (5,536 bytes; priority 4)
 - `docs/mentor/DOCKER_AND_ANALYTICS_NOTES.md` (5,476 bytes; priority 4)
 
 ## Omitted Files and Reasons
 
+- `practice/pandas_lesson2.py` — total context character budget reached
+- `requirements-dev.txt` — total context character budget reached
 - `scripts/menu.sh` — total context character budget reached
+- `test_connection.py` — total context character budget reached
 - `docs/diary/2026-07-28-current-progress.md` — total context character budget reached
 - `docs/diary/2026-07-29-current-progress.md` — total context character budget reached
 - `docs/diary/2026-07-30-current-progress.md` — total context character budget reached
 - `docs/diary/2026-07-31-current-progress.md` — total context character budget reached
+- `docs/diary/2026-08-01-current-progress.md` — total context character budget reached
 - `docs/diary/2026-08-02-current-progress.md` — total context character budget reached
+- `docs/diary/2026-08-03-current-progress.md` — total context character budget reached
 - `docs/diary/2026-08-04-current-progress.md` — total context character budget reached
 - `docs/diary/2026-08-05-current-progress.md` — total context character budget reached
 - `docs/diary/2026-08-06-current-progress.md` — total context character budget reached
@@ -244,6 +257,10 @@ Files are ordered by relevance: configuration and entry points, core application
 - `docs/diary/2026-10-19-to-2026-11-01-retrospective.md` — total context character budget reached
 - `docs/diary/2026-11-01-documentation-audit.md` — total context character budget reached
 - `docs/diary/2026-11-01-project-summary.md` — total context character budget reached
+- `docs/diary/2026-11-02-to-2026-11-07-study-pause.md` — total context character budget reached
+- `docs/diary/2026-11-02-to-2026-11-08-sql-weekly-summary.md` — total context character budget reached
+- `docs/diary/2026-11-08-sql-practice-resumption.md` — total context character budget reached
+- `docs/diary/2026-11-09-to-2026-11-15-sql-practice-planning.md` — total context character budget reached
 - `docs/mentor/development-notes.md` — total context character budget reached
 - `docs/mentor/DOCKER_AND_ANALYTICS_NOTES.md` — total context character budget reached
 
@@ -6325,7 +6342,7 @@ ORDER BY total_posts DESC;
 
 ## File: `sql/analytics/07_sql_fundamentals_practice.sql`
 
-**Size:** 259 bytes | **Lines included:** 20 | **Secret values redacted:** 0
+**Size:** 1,419 bytes | **Lines included:** 84 | **Secret values redacted:** 0
 
 ```sql
 
@@ -6347,6 +6364,475 @@ SELECT
 FROM users
 ORDER BY id ASC
 LIMIT 5;
+
+
+-- 1. Kiểm tra database
+SELECT current_database();
+
+-- 2. Tổng số users
+SELECT COUNT(*) AS total_users
+FROM users;
+
+-- 3. Tổng số posts
+SELECT COUNT(*) AS total_posts
+FROM posts;
+
+-- 4. Số analytics users
+SELECT COUNT(*) AS analytics_users
+FROM users
+WHERE email LIKE
+    'analytics\_user\_%@example.com'
+    ESCAPE '\';
+
+-- 5. Số analytics posts
+SELECT COUNT(*) AS analytics_posts
+FROM posts p
+JOIN users u
+    ON u.id = p.user_id
+WHERE u.email LIKE
+    'analytics\_user\_%@example.com'
+    ESCAPE '\';
+
+
+WITH user_post_counts AS (
+    SELECT
+        u.id,
+        COUNT(p.id) AS post_count
+    FROM v_analytics_users u
+    LEFT JOIN v_analytics_posts p
+        ON p.user_id = u.id
+    GROUP BY u.id
+)
+
+SELECT
+    COUNT(*) AS total_users,
+
+    COUNT(*) FILTER (
+        WHERE post_count > 0
+    ) AS posting_users,
+
+    COUNT(*) FILTER (
+        WHERE post_count = 0
+    ) AS non_posting_users,
+
+    ROUND(
+        100.0 *
+        COUNT(*) FILTER (
+            WHERE post_count > 0
+        ) / COUNT(*),
+        2
+    ) AS posting_rate_percent,
+
+    ROUND(
+        AVG(post_count),
+        2
+    ) AS avg_posts_per_user
+
+FROM user_post_counts;
+```
+
+
+---
+
+## File: `sql/analytics/08_select_filter_sort_solutions.sql`
+
+**Size:** 1,169 bytes | **Lines included:** 58 | **Secret values redacted:** 0
+
+```sql
+-- SOLUTIONS - MODULE 01
+-- Try the challenges before reading these solutions.
+
+-- CHALLENGE 01 - FIND ACTIVE USERS
+SELECT id, name, email
+FROM users
+WHERE is_active IS TRUE
+ORDER BY id ASC
+LIMIT 10;
+
+-- CHALLENGE 02 - FIND INACTIVE USERS
+SELECT id, name, email, is_active
+FROM users
+WHERE is_active IS FALSE
+ORDER BY id ASC
+LIMIT 10;
+
+-- CHALLENGE 03 - FIND ADMIN ACCOUNTS
+SELECT id, name, email, role
+FROM users
+WHERE role = 'admin'
+ORDER BY id ASC
+LIMIT 10;
+
+-- CHALLENGE 04 - FIND ACTIVE ADMIN ACCOUNTS
+SELECT id, name, email, role, is_active
+FROM users
+WHERE role = 'admin'
+  AND is_active IS TRUE
+ORDER BY id ASC
+LIMIT 10;
+
+-- CHALLENGE 05 - USERS WITHOUT FULL NAME
+SELECT id, name, email, full_name
+FROM users
+WHERE full_name IS NULL
+ORDER BY id ASC
+LIMIT 20;
+
+-- CHALLENGE 06 - LATEST POSTS
+SELECT id, title, user_id, status, created_at
+FROM posts
+ORDER BY created_at DESC, id DESC
+LIMIT 10;
+
+-- CHALLENGE 07 - PUBLISHED POSTS
+SELECT id, title, user_id, status
+FROM posts
+WHERE status = 'published'
+ORDER BY id ASC
+LIMIT 10;
+
+-- CHALLENGE 08 - SEARCH USERS BY NAME
+SELECT id, name, email
+FROM users
+WHERE name ILIKE '%admin%'
+ORDER BY name ASC, id ASC
+LIMIT 20;
+```
+
+
+---
+
+## File: `sql/analytics/09_aggregation_group_by_solutions.sql`
+
+**Size:** 869 bytes | **Lines included:** 42 | **Secret values redacted:** 0
+
+```sql
+-- SOLUTIONS - MODULE 02
+-- Try the challenges before reading these solutions.
+
+-- CHALLENGE 09 - COUNT USERS BY ROLE
+SELECT
+    role,
+    COUNT(*) AS total_users
+FROM users
+GROUP BY role
+ORDER BY total_users DESC, role ASC;
+
+-- CHALLENGE 10 - COUNT POSTS BY STATUS
+SELECT
+    status,
+    COUNT(*) AS total_posts
+FROM posts
+GROUP BY status
+ORDER BY total_posts DESC, status ASC;
+
+-- CHALLENGE 11 - TOTAL POSTS PER USER
+SELECT
+    u.id AS user_id,
+    u.name,
+    COUNT(p.id) AS total_posts
+FROM users u
+LEFT JOIN posts p
+    ON p.user_id = u.id
+GROUP BY u.id, u.name
+ORDER BY total_posts DESC, u.id ASC
+LIMIT 10;
+
+-- CHALLENGE 12 - USERS WITH MORE THAN 5 POSTS
+SELECT
+    u.id AS user_id,
+    u.name,
+    COUNT(p.id) AS total_posts
+FROM users u
+INNER JOIN posts p
+    ON p.user_id = u.id
+GROUP BY u.id, u.name
+HAVING COUNT(p.id) > 5
+ORDER BY total_posts DESC, u.id ASC;
+```
+
+
+---
+
+## File: `sql/analytics/10_productional.sql`
+
+**Size:** 1,416 bytes | **Lines included:** 52 | **Secret values redacted:** 0
+
+```sql
+--- tìm người dùng mới đăng ký trong 30 ngày
+select id, name, email, created_at
+from users
+where is_active = TRUE
+    and created_at >= NOW() - INTERVAL '30 DAY'
+order by created_at desc,id desc
+limit 20;
+----Tìm người chưa từng đăng nhập
+SELECT id, name, email, last_login_at
+FROM users
+WHERE last_login_at IS NULL
+ORDER BY id ASC
+LIMIT 30;
+---- Tìm email có đuôi @example.com
+SELECT id, name, email
+FROM users
+WHERE email ILIKE '%@example.com'
+ORDER BY email ASC
+LIMIT 30;
+-------Tìm theo tên HOẶC email
+SELECT id, name, email
+FROM users
+WHERE name ILIKE '%admin%'
+   OR email ILIKE '%admin%'
+ORDER BY id ASC
+LIMIT 30;
+-------Tìm bài viết Draft hoặc Archived
+SELECT id, title, user_id, status, created_at
+FROM posts
+WHERE status IN ('draft', 'archived')
+ORDER BY created_at DESC
+LIMIT 30;
+---------- Tìm bài viết đã xuất bản trong 7 ngày
+SELECT id, title, user_id, created_at
+FROM posts
+WHERE status = 'published'
+  AND created_at >= NOW() - INTERVAL '7 days'
+ORDER BY created_at DESC
+LIMIT 30;
+--Người dùng không hoạt động HOẶC chưa đăng nhập
+SELECT id, name, email, is_active, last_login_at
+FROM users
+WHERE is_active = FALSE
+   OR last_login_at IS NULL
+ORDER BY id ASC
+LIMIT 30;
+---- Tìm bài viết có tiêu đề chứa analytics
+SELECT id, title, user_id, status
+FROM posts
+WHERE title ILIKE '%analytics%'
+ORDER BY title ASC, id ASC
+LIMIT 30;
+```
+
+
+---
+
+## File: `sql/analytics/11.sql`
+
+**Size:** 4,658 bytes | **Lines included:** 212 | **Secret values redacted:** 0
+
+```sql
+---Hiển thị bài viết cùng thông tin tác giả
+SELECT
+    posts.id AS post_id,
+    posts.title AS post_title,
+    users.id AS author_id,
+    users.name AS author_name,
+    users.email AS author_email
+FROM posts
+INNER JOIN users
+    ON posts.user_id = users.id
+ORDER BY post_id ASC
+LIMIT 30;
+
+--Đếm số bài viết của từng người dùng
+SELECT
+    users.id AS user_id,
+    users.name,
+    COUNT(posts.id) AS total_posts
+FROM users
+LEFT JOIN posts
+    ON users.id = posts.user_id
+GROUP BY users.id, users.name
+ORDER BY total_posts DESC, user_id ASC
+LIMIT 30;
+
+---Tìm người dùng chưa có bài viết
+SELECT
+    users.id,
+    users.name,
+    users.email
+FROM users
+LEFT JOIN posts
+    ON users.id = posts.user_id
+WHERE posts.id IS NULL
+ORDER BY users.id ASC
+LIMIT 30;
+
+--- Người dùng có ít nhất 3 bài viết đã xuất bản
+SELECT
+    users.id AS user_id,
+    users.name,
+    COUNT(posts.id) AS published_posts
+FROM users
+INNER JOIN posts
+    ON users.id = posts.user_id
+WHERE posts.status = 'published'
+GROUP BY users.id, users.name
+HAVING COUNT(posts.id) >= 3
+ORDER BY published_posts DESC, user_id ASC;
+
+--- Đếm bài viết theo vai trò và trạng thái
+SELECT
+    users.role,
+    posts.status,
+    COUNT(posts.id) AS total_posts
+FROM users
+INNER JOIN posts
+    ON users.id = posts.user_id
+GROUP BY users.role, posts.status
+ORDER BY users.role ASC, total_posts DESC;
+
+--- Tính trung bình số bài viết theo vai trò
+SELECT
+    role,
+    COUNT(*) AS total_users,
+    ROUND(AVG(user_posts), 2) AS average_posts_per_user
+FROM (
+    SELECT
+        users.id,
+        users.role,
+        COUNT(posts.id) AS user_posts
+    FROM users
+    LEFT JOIN posts
+        ON users.id = posts.user_id
+    GROUP BY users.id, users.role
+) AS user_statistics
+GROUP BY role
+ORDER BY average_posts_per_user DESC;
+
+
+SELECT
+    users.id,
+    users.role,
+    COUNT(posts.id) AS user_posts
+FROM users
+LEFT JOIN posts
+    ON users.id = posts.user_id
+GROUP BY users.id, users.role
+
+
+SELECT
+    role,
+    COUNT(*) AS total_users,
+    ROUND(AVG(user_posts), 2) AS average_posts_per_user
+FROM (...) AS user_statistics
+GROUP BY role;
+
+
+--- Người dùng có số bài viết cao hơn trung bình
+WITH user_post_counts AS (
+    SELECT
+        users.id AS user_id,
+        users.name,
+        COUNT(posts.id) AS total_posts
+    FROM users
+    LEFT JOIN posts
+        ON users.id = posts.user_id
+    GROUP BY users.id, users.name
+),
+average_posts AS (
+    SELECT AVG(total_posts) AS avg_posts
+    FROM user_post_counts
+)
+SELECT
+    user_post_counts.user_id,
+    user_post_counts.name,
+    user_post_counts.total_posts
+FROM user_post_counts
+CROSS JOIN average_posts
+WHERE user_post_counts.total_posts > average_posts.avg_posts
+ORDER BY total_posts DESC, user_id ASC;
+
+
+--- Tìm bài viết mới nhất của từng người dùng
+WITH ranked_posts AS (
+    SELECT
+        user_id,
+        id AS post_id,
+        title,
+        created_at,
+        ROW_NUMBER() OVER (
+            PARTITION BY user_id
+            ORDER BY created_at DESC, id DESC
+        ) AS row_num
+    FROM posts
+)
+SELECT
+    user_id,
+    post_id,
+    title,
+    created_at
+FROM ranked_posts
+WHERE row_num = 1
+ORDER BY user_id ASC;
+
+---- Xếp hạng người dùng theo số bài viết
+WITH user_post_counts AS (
+    SELECT
+        users.id AS user_id,
+        users.name,
+        COUNT(posts.id) AS total_posts
+    FROM users
+    LEFT JOIN posts
+        ON users.id = posts.user_id
+    GROUP BY users.id, users.name
+)
+SELECT
+    user_id,
+    name,
+    total_posts,
+    DENSE_RANK() OVER (
+        ORDER BY total_posts DESC
+    ) AS creator_rank
+FROM user_post_counts
+ORDER BY creator_rank ASC, user_id ASC
+LIMIT 30;
+
+--- Thống kê số bài viết theo tháng
+
+SELECT
+    DATE_TRUNC('month', created_at) AS month,
+    COUNT(*) AS total_posts
+FROM posts
+GROUP BY DATE_TRUNC('month', created_at)
+ORDER BY month ASC;
+
+---Tính tổng bài viết tích lũy theo tháng
+WITH monthly_posts AS (
+    SELECT
+        DATE_TRUNC('month', created_at) AS month,
+        COUNT(*) AS monthly_posts
+    FROM posts
+    GROUP BY DATE_TRUNC('month', created_at)
+)
+SELECT
+    month,
+    monthly_posts,
+    SUM(monthly_posts) OVER (
+        ORDER BY month ASC
+    ) AS cumulative_posts
+FROM monthly_posts
+ORDER BY month ASC;
+
+---Tính tỷ lệ phần trăm bài viết theo trạng thái
+WITH status_counts AS (
+    SELECT
+        status,
+        COUNT(*) AS total_posts
+    FROM posts
+    GROUP BY status
+)
+SELECT
+    status,
+    total_posts,
+    ROUND(
+        total_posts * 100.0 / SUM(total_posts) OVER (),
+        2
+    ) AS percentage
+FROM status_counts
+ORDER BY total_posts DESC;
+
+--- 
 ```
 
 
@@ -14502,370 +14988,6 @@ export default function Home() {
 
 ---
 
-## File: `practice/pandas_lesson2.py`
-
-**Size:** 6,930 bytes | **Lines included:** 354 | **Secret values redacted:** 0
-
-```python
-import pandas as pd
-
-from sqlalchemy import select
-
-from app.database import SessionLocal
-from app.models.user import User
-
-
-# ==========================================
-# 1. LOAD USERS FROM DATABASE
-# ==========================================
-
-with SessionLocal() as db:
-    users = db.scalars(
-        select(User)
-    ).all()
-
-
-# ==========================================
-# 2. CONVERT DATABASE DATA -> DATAFRAME
-# ==========================================
-
-data = []
-
-for user in users:
-    data.append(
-        {
-            "id": user.id,
-            "name": user.name,
-            "email": user.email,
-            "role": user.role,
-            "full_name": user.full_name,
-        }
-    )
-
-df = pd.DataFrame(data)
-
-
-# ==========================================
-# 3. SELECT ONE COLUMN
-# ==========================================
-
-print("\n========== ONE COLUMN ==========")
-
-print(df["name"])
-
-
-# ==========================================
-# 4. SELECT MULTIPLE COLUMNS
-# ==========================================
-
-print("\n========== MULTIPLE COLUMNS ==========")
-
-print(
-    df[
-        ["name", "email", "role"]
-    ]
-)
-
-
-print("\n========== NAME + FULL NAME ==========")
-
-print(
-    df[
-        ["name", "full_name"]
-    ]
-)
-
-# ==========================================
-# 5. FILTER BY ROLE
-# ==========================================
-
-print("\n========== FILTER: ROLE = USER ==========")
-
-users = df[df["role"] == "user"]
-
-print(users)
-
-# ==========================================
-# 6. FILTER NAME CONTAINS "SWAGGER"
-# ==========================================
-
-print("\n========== FILTER: NAME CONTAINS SWAGGER ==========")
-
-swagger_users = df[
-    df["name"].str.contains("Swagger", case=False, na=False)
-]
-
-print(swagger_users)
-
-
-# ==========================================
-# 7. COUNT SWAGGER USERS
-# ==========================================
-
-print("\n========== NUMBER OF SWAGGER USERS ==========")
-
-print(len(swagger_users))
-
-
-# ==========================================
-# 8. SORT BY NAME
-# ==========================================
-
-print("\n========== SORT BY NAME ==========")
-
-sorted_by_name = df.sort_values(
-    "name"
-)
-
-print(
-    sorted_by_name[
-        ["id", "name", "role"]
-    ]
-)
-
-
-# ==========================================
-# 9. SORT NAME DESCENDING
-# ==========================================
-
-print("\n========== SORT NAME DESCENDING ==========")
-
-sorted_by_name_desc = df.sort_values(
-    "name",
-    ascending=False
-)
-
-print(
-    sorted_by_name_desc[
-        ["id", "name"]
-    ]
-)
-
-
-# ==========================================
-# 10. SORT BY ID DESCENDING
-# ==========================================
-
-print("\n========== SORT BY ID DESCENDING ==========")
-
-latest_users = df.sort_values(
-    "id",
-    ascending=False
-)
-
-print(
-    latest_users[
-        ["id", "name", "email"]
-    ].head(10)
-)
-
-# ==========================================
-# 11. GROUP BY ROLE
-# ==========================================
-
-print("\n========== GROUP BY ROLE ==========")
-
-grouped_by_role = df.groupby("role")
-
-print(grouped_by_role)
-
-
-# ==========================================
-# 11. GROUP BY ROLE + SIZE
-# ==========================================
-
-print("\n========== USERS BY ROLE ==========")
-
-users_by_role = (
-    df.groupby("role")
-      .size()
-)
-
-print(users_by_role)
-
-
-# ==========================================
-# 12. GROUP BY ROLE + COUNT ID
-# ==========================================
-
-print("\n========== COUNT USERS BY ROLE ==========")
-
-user_count_by_role = (
-    df.groupby("role")["id"]
-      .count()
-)
-
-print(user_count_by_role)
-
-
-# ==========================================
-# 13. GROUP BY ROLE -> DATAFRAME
-# ==========================================
-
-print("\n========== USERS BY ROLE DATAFRAME ==========")
-
-users_by_role_df = (
-    df.groupby("role")
-      .size()
-      .reset_index(name="user_count")
-)
-
-print(users_by_role_df)
-
-
-# ==========================================
-# 11. USERS BY ROLE
-# ==========================================
-
-print("\n========== USERS BY ROLE ==========")
-
-users_by_role = (
-    df.groupby("role")
-      .size()
-)
-
-print(users_by_role)
-
-
-# ==========================================
-# 12. COUNT ID BY ROLE
-# ==========================================
-
-print("\n========== COUNT ID BY ROLE ==========")
-
-user_count_by_role = (
-    df.groupby("role")["id"]
-      .count()
-)
-
-print(user_count_by_role)
-
-
-# ==========================================
-# 13. USERS BY ROLE DATAFRAME
-# ==========================================
-
-print("\n========== USERS BY ROLE DATAFRAME ==========")
-
-users_by_role_df = (
-    df.groupby("role")
-      .size()
-      .reset_index(name="user_count")
-)
-
-print(users_by_role_df)
-
-
-# ==========================================
-# 14. VALUE COUNTS
-# ==========================================
-
-print("\n========== VALUE COUNTS ==========")
-
-role_counts = df["role"].value_counts()
-
-print(role_counts)
-
-
-# ==========================================
-# 15. GROUP BY FIRST LETTER OF NAME
-# ==========================================
-
-print("\n========== USERS BY FIRST LETTER ==========")
-
-users_by_first_letter = (
-    df["name"]
-      .str[0]
-      .value_counts()
-      .sort_index()
-)
-
-print(users_by_first_letter)
-
-
-# ==========================================
-# 16. GROUP BY FIRST LETTER - CASE INSENSITIVE
-# ==========================================
-
-print("\n========== FIRST LETTER CASE INSENSITIVE ==========")
-
-users_by_first_letter = (
-    df["name"]
-      .str[0]
-      .str.upper()
-      .value_counts()
-      .sort_index()
-)
-
-print(users_by_first_letter)
-
-# ==========================================
-# 14. VALUE COUNTS
-# ==========================================
-
-print("\n========== VALUE COUNTS ==========")
-
-role_counts = df["role"].value_counts()
-
-print(role_counts)
-
-
-# ==========================================
-# 15. FIRST LETTER OF NAME
-# ==========================================
-
-print("\n========== USERS BY FIRST LETTER ==========")
-
-users_by_first_letter = (
-    df["name"]
-      .str[0]
-      .str.upper()
-      .value_counts()
-      .sort_index()
-)
-
-print(users_by_first_letter)
-
-
-# ==========================================
-# 16. CHECK MISSING VALUES
-# ==========================================
-
-print("\n========== MISSING VALUES ==========")
-
-missing_values = df.isna().sum()
-
-print(missing_values)
-
-
-# ==========================================
-# 17. SMALL PRACTICE
-# ==========================================
-
-print("\n========== SWAGGER USERS SORTED ==========")
-
-swagger_users = df[
-    df["name"].str.contains("Swagger", case=False, na=False)
-]
-
-swagger_users = swagger_users.sort_values("name")
-
-print(swagger_users[["id", "name", "email"]])
-
-print("\n========== SWAGGER NAME COUNTS ==========")
-
-swagger_name_counts = swagger_users["name"].value_counts()
-
-print(swagger_name_counts)
-
-print("\n========== MISSING VALUES ==========")
-
-print(swagger_users.isna().sum())
-```
-
-
----
-
 ## File: `practice/pandas_lesson3.py`
 
 **Size:** 1,040 bytes | **Lines included:** 59 | **Secret values redacted:** 0
@@ -15118,165 +15240,6 @@ markers =
 filterwarnings =
     ignore::DeprecationWarning:starlette.*
 ```
-
-
----
-
-## File: `requirements-dev.txt`
-
-**Size:** 117 bytes | **Lines included:** 13 | **Secret values redacted:** 0
-
-```text
--r requirements.txt
-
-pytest
-pytest-cov
-httpx
-black
-isort
-flake8
-mypy
-alembic
-pytest-playwright
-pytest-html
-playwright
-```
-
-
----
-
-## File: `test_connection.py`
-
-**Size:** 268 bytes | **Lines included:** 14 | **Secret values redacted:** 0
-
-```python
-from app.database import engine
-
-try:
-    connection = engine.connect()
-
-    print("Connected PostgreSQL successfully!")
-
-    connection.close()
-
-except Exception as e:
-    print(e)
-
-# Tạo migration initial mới
-# alembic revision --autogenerate -m "initial schema"
-```
-
-
----
-
-## File: `docs/diary/2026-08-01-current-progress.md`
-
-**Size:** 437 bytes | **Lines included:** 20 | **Secret values redacted:** 0
-
-```markdown
-# 📅 2026-08-01 Current Progress
-
----
-
-# 🇻🇳 Tiếng Việt
-
-## Chủ đề hôm nay
-
-Thực hành **Repository Pattern** hoàn chỉnh trong dự án FastAPI.
-
-Mục tiêu của buổi học không phải thêm tính năng mới mà là học cách tổ chức code theo chuẩn mà các dự án lớn sử dụng.
-
----
-
-# 1. Hiểu vấn đề trước khi Refactor
-
-Ban đầu Router gọi trực tiếp SQLAlchemy.
-
-Ví dụ
-```
-
-
----
-
-## File: `docs/diary/2026-08-03-current-progress.md`
-
-**Size:** 1,290 bytes | **Lines included:** 74 | **Secret values redacted:** 0
-
-````markdown
-# 📅 Development Diary — 2026-08-03
-
-## Chủ đề
-**Service Layer và business logic.**
-
----
-
-## Mục tiêu học tập
-
-Tìm hiểu vì sao một project có Repository nhưng vẫn có thể cần Service Layer.
-
-Repository không nên biết:
-
-- FastAPI
-- HTTPException
-- HTTP status code
-- API response
-- Business rule
-
-Service là nơi phù hợp hơn cho các quy tắc như:
-
-- Chuẩn hóa email.
-- Kiểm tra email đã tồn tại.
-- Quyết định khi nào trả về lỗi business.
-- Điều phối nhiều thao tác repository.
-
----
-
-## Một flow tôi cần ghi nhớ
-
-```text
-UserCreate
-   ↓
-Router
-   ↓
-User Service
-   ↓
-Validate business rule
-   ↓
-Repository
-   ↓
-User Model
-   ↓
-PostgreSQL
-```
-
----
-
-## PUT và PATCH
-
-Tôi tiếp tục củng cố sự khác nhau giữa:
-
-### PUT
-Thay thế resource theo schema đầy đủ.
-
-### PATCH
-Chỉ thay đổi những field được gửi lên.
-
-Với PATCH, ý tưởng quan trọng là:
-
-```python
-model_dump(exclude_unset=True)
-```
-
-để tránh vô tình ghi đè những field người dùng không gửi.
-
----
-
-## Bài học
-
-Service Layer không phải là nơi “ném tất cả code vào cho dài project”.
-
-Một tầng mới chỉ có giá trị khi nó giúp trách nhiệm rõ ràng hơn.
-````
 
 
 ---

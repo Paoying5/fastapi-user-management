@@ -6,6 +6,8 @@ from fastapi import (
     status,
 )
 
+from typing import Literal
+
 from app.dependencies import (
     get_admin_user,
     get_user_service,
