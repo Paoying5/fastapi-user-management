@@ -1,3 +1,4 @@
+
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import (
@@ -25,6 +26,7 @@ class PostService:
         post_data: PostCreate,
         user_id: int,
     ) -> Post:
+
         post = Post(
             title=post_data.title,
             content=post_data.content,
@@ -57,27 +59,28 @@ class PostService:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        status: str | None = None,
     ) -> tuple[list[Post], int]:
-        posts = (
-            self.repository.get_all(
-                limit=limit,
-                offset=offset,
-                search=search,
-            )
+
+        posts = self.repository.get_all(
+            limit=limit,
+            offset=offset,
+            search=search,
+            status=status,
         )
 
-        total = (
-            self.repository.count(
-                search=search
-            )
+        total = self.repository.count(
+            search=search,
+            status=status,
         )
 
         return posts, total
-    
+
     def get_my_posts(
         self,
         user_id: int,
     ) -> list[Post]:
+
         return self.repository.get_by_user_id(
             user_id
         )
@@ -85,9 +88,12 @@ class PostService:
     def get_post(
         self,
         post_id: int,
+        status: str | None = None,
     ) -> Post:
+
         post = self.repository.get_by_id(
-            post_id
+            post_id,
+            status=status,
         )
 
         if post is None:
@@ -103,6 +109,7 @@ class PostService:
         post_data: PostUpdate,
         user_id: int,
     ) -> Post:
+
         post = self._get_owned_post(
             post_id,
             user_id,
@@ -119,6 +126,7 @@ class PostService:
         post_data: PostPatch,
         user_id: int,
     ) -> Post:
+
         post = self._get_owned_post(
             post_id,
             user_id,
@@ -142,6 +150,7 @@ class PostService:
         post_id: int,
         user_id: int,
     ) -> None:
+
         post = self._get_owned_post(
             post_id,
             user_id,
@@ -160,6 +169,7 @@ class PostService:
         post_id: int,
         user_id: int,
     ) -> Post:
+
         post = self.repository.get_by_id(
             post_id
         )
@@ -180,6 +190,7 @@ class PostService:
         self,
         post: Post,
     ) -> Post:
+
         try:
             post = self.repository.update(post)
 

@@ -1,13 +1,15 @@
+
 from fastapi import (
     APIRouter,
     Depends,
-    Response,
     Query,
+    Response,
     status,
 )
 
 from app.dependencies import (
     get_current_user,
+    get_optional_current_user,
     get_post_service,
 )
 from app.models import User
@@ -50,6 +52,7 @@ def create_post(
         current_user.id,
     )
 
+
 @router.get(
     "/",
     response_model=list[PostResponse],
@@ -58,8 +61,7 @@ def create_post(
             "description": (
                 "Posts retrieved successfully"
             ),
-            "headers":
-                PAGINATION_HEADERS_OPENAPI,
+            "headers": PAGINATION_HEADERS_OPENAPI,
         },
     },
 )
@@ -81,13 +83,23 @@ def get_posts(
     service: PostService = Depends(
         get_post_service
     ),
+    current_user: User | None = Depends(
+        get_optional_current_user
+    ),
 ):
-    posts, total = (
-        service.get_posts(
-            limit=limit,
-            offset=offset,
-            search=search,
-        )
+    # Guest chỉ được xem bài viết published.
+    # Người đã đăng nhập giữ hành vi hiện tại.
+    post_status = (
+        "published"
+        if current_user is None
+        else None
+    )
+
+    posts, total = service.get_posts(
+        limit=limit,
+        offset=offset,
+        search=search,
+        status=post_status,
     )
 
     http_response.headers.update(
@@ -99,6 +111,7 @@ def get_posts(
     )
 
     return posts
+
 
 @router.get(
     "/me",
@@ -126,9 +139,20 @@ def get_post(
     service: PostService = Depends(
         get_post_service
     ),
+    current_user: User | None = Depends(
+        get_optional_current_user
+    ),
 ):
+    # Guest chỉ được đọc bài viết published.
+    post_status = (
+        "published"
+        if current_user is None
+        else None
+    )
+
     return service.get_post(
-        post_id
+        post_id,
+        status=post_status,
     )
 
 

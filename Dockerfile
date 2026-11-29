@@ -4,10 +4,17 @@ WORKDIR /app
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
+# Required by Playwright's Node.js driver
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt requirements-dev.txt ./
 
 RUN pip install --no-cache-dir -r requirements-dev.txt
 
+# Install Firefox and browser dependencies
 RUN playwright install --with-deps firefox
 
 COPY . .

@@ -1,3 +1,4 @@
+
 from sqlalchemy import (
     desc,
     func,
@@ -25,7 +26,9 @@ class PostRepository:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        status: str | None = None,
     ) -> list[Post]:
+
         statement = (
             select(Post)
             .options(
@@ -36,12 +39,15 @@ class PostRepository:
         )
 
         if search:
-            statement = (
-                statement.where(
-                    Post.title.ilike(
-                        f"%{search}%"
-                    )
+            statement = statement.where(
+                Post.title.ilike(
+                    f"%{search}%"
                 )
+            )
+
+        if status is not None:
+            statement = statement.where(
+                Post.status == status
             )
 
         statement = (
@@ -62,7 +68,9 @@ class PostRepository:
     def count(
         self,
         search: str = "",
+        status: str | None = None,
     ) -> int:
+
         statement = (
             select(
                 func.count()
@@ -71,12 +79,15 @@ class PostRepository:
         )
 
         if search:
-            statement = (
-                statement.where(
-                    Post.title.ilike(
-                        f"%{search}%"
-                    )
+            statement = statement.where(
+                Post.title.ilike(
+                    f"%{search}%"
                 )
+            )
+
+        if status is not None:
+            statement = statement.where(
+                Post.status == status
             )
 
         result = self.db.scalar(
@@ -90,7 +101,9 @@ class PostRepository:
     def get_by_id(
         self,
         post_id: int,
+        status: str | None = None,
     ) -> Post | None:
+
         statement = (
             select(Post)
             .options(
@@ -99,10 +112,14 @@ class PostRepository:
                 )
             )
             .where(
-                Post.id
-                == post_id
+                Post.id == post_id
             )
         )
+
+        if status is not None:
+            statement = statement.where(
+                Post.status == status
+            )
 
         return (
             self.db
@@ -114,6 +131,7 @@ class PostRepository:
         self,
         user_id: int,
     ) -> list[Post]:
+
         statement = (
             select(Post)
             .options(
@@ -122,8 +140,7 @@ class PostRepository:
                 )
             )
             .where(
-                Post.user_id
-                == user_id
+                Post.user_id == user_id
             )
             .order_by(
                 desc(Post.id)
@@ -140,6 +157,7 @@ class PostRepository:
         self,
         post: Post,
     ) -> Post:
+
         self.db.add(post)
         self.db.flush()
         self.db.refresh(post)
@@ -150,6 +168,7 @@ class PostRepository:
         self,
         post: Post,
     ) -> Post:
+
         self.db.flush()
         self.db.refresh(post)
 
@@ -159,5 +178,6 @@ class PostRepository:
         self,
         post: Post,
     ) -> None:
+
         self.db.delete(post)
         self.db.flush()
