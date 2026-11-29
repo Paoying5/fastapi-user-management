@@ -41,12 +41,12 @@ class UserService:
         total = (
             self.repository.count(
                 search=search,
-                role=role
+                role=role,
             )
         )
 
         return users, total
-    
+
     def get_user(
         self,
         user_id: int,

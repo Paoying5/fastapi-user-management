@@ -5,18 +5,18 @@
 ## Snapshot Metadata
 
 - **Project:** `fastapi-user-management`
-- **Generated at:** `2026-11-19T20:25:56+07:00`
+- **Generated at:** `2026-11-29T13:20:34+07:00`
 - **Candidate files discovered:** 169
-- **Files included:** 112
-- **Files omitted:** 57
-- **Original size of included files:** 337,235 bytes
-- **Source content included:** 349,886 characters
+- **Files included:** 113
+- **Files omitted:** 56
+- **Original size of included files:** 336,939 bytes
+- **Source content included:** 349,748 characters
 - **Secret-like values redacted:** 87
 - **Files truncated:** 0
 - **Maximum source-content budget:** 350,000 characters
 
 Git branch: `main`  
-Git commit: `7ce01ee`
+Git commit: `9d188b6`
 
 ## Instructions for the AI Assistant
 
@@ -54,14 +54,14 @@ Files are ordered by relevance: configuration and entry points, core application
 - `app/models/post.py` (1,298 bytes; priority 1)
 - `app/models/user.py` (1,571 bytes; priority 1)
 - `app/repositories/__init__.py` (0 bytes; priority 1)
-- `app/repositories/post_repository.py` (3,001 bytes; priority 1)
-- `app/repositories/user_repository.py` (3,258 bytes; priority 1)
+- `app/repositories/post_repository.py` (3,319 bytes; priority 1)
+- `app/repositories/user_repository.py` (3,562 bytes; priority 1)
 - `app/routers/__init__.py` (0 bytes; priority 1)
 - `app/routers/analytics.py` (1,090 bytes; priority 1)
 - `app/routers/auth.py` (1,081 bytes; priority 1)
 - `app/routers/health.py` (701 bytes; priority 1)
 - `app/routers/post.py` (3,452 bytes; priority 1)
-- `app/routers/user.py` (4,699 bytes; priority 1)
+- `app/routers/user.py` (4,891 bytes; priority 1)
 - `app/schemas/__init__.py` (608 bytes; priority 1)
 - `app/schemas/auth.py` (180 bytes; priority 1)
 - `app/schemas/common.py` (289 bytes; priority 1)
@@ -70,7 +70,7 @@ Files are ordered by relevance: configuration and entry points, core application
 - `app/services/__init__.py` (0 bytes; priority 1)
 - `app/services/auth_service.py` (1,979 bytes; priority 1)
 - `app/services/post_service.py` (4,019 bytes; priority 1)
-- `app/services/user_service.py` (5,944 bytes; priority 1)
+- `app/services/user_service.py` (6,028 bytes; priority 1)
 - `sql/analytics/01_seed_analytics.sql` (4,879 bytes; priority 1)
 - `sql/analytics/02_exploration.sql` (5,707 bytes; priority 1)
 - `sql/analytics/03_kpi_analysis.sql` (6,367 bytes; priority 1)
@@ -90,7 +90,7 @@ Files are ordered by relevance: configuration and entry points, core application
 - `tests/api/test_lifecycle.py` (4,203 bytes; priority 2)
 - `tests/api/test_openapi_contract.py` (3,969 bytes; priority 2)
 - `tests/api/test_pagination.py` (2,532 bytes; priority 2)
-- `tests/api/test_posts.py` (6,099 bytes; priority 2)
+- `tests/api/test_posts.py` (7,539 bytes; priority 2)
 - `tests/api/test_user_filters.py` (2,117 bytes; priority 2)
 - `tests/api/test_users.py` (3,662 bytes; priority 2)
 - `tests/api/test_validation.py` (2,432 bytes; priority 2)
@@ -127,7 +127,7 @@ Files are ordered by relevance: configuration and entry points, core application
 - `app/utils/pagination.py` (1,243 bytes; priority 3)
 - `app/utils/response.py` (150 bytes; priority 3)
 - `app/utils/validators.py` (0 bytes; priority 3)
-- `Dockerfile` (527 bytes; priority 3)
+- `Dockerfile` (742 bytes; priority 3)
 - `export_project.py` (18,266 bytes; priority 3)
 - `LICENSE` (1,067 bytes; priority 3)
 - `mentor-web/.gitignore` (552 bytes; priority 3)
@@ -207,9 +207,8 @@ Files are ordered by relevance: configuration and entry points, core application
 ## Omitted Files and Reasons
 
 - `practice/pandas_lesson2.py` — total context character budget reached
-- `requirements-dev.txt` — total context character budget reached
+- `practice/pandas_numpy_lesson1.py` — total context character budget reached
 - `scripts/menu.sh` — total context character budget reached
-- `test_connection.py` — total context character budget reached
 - `docs/diary/2026-07-28-current-progress.md` — total context character budget reached
 - `docs/diary/2026-07-29-current-progress.md` — total context character budget reached
 - `docs/diary/2026-07-30-current-progress.md` — total context character budget reached
@@ -2459,7 +2458,7 @@ class User(Base):
 
 ## File: `app/repositories/post_repository.py`
 
-**Size:** 3,001 bytes | **Lines included:** 163 | **Secret values redacted:** 0
+**Size:** 3,319 bytes | **Lines included:** 173 | **Secret values redacted:** 0
 
 ```python
 from sqlalchemy import (
@@ -2489,6 +2488,7 @@ class PostRepository:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        status: str | None = None,
     ) -> list[Post]:
         statement = (
             select(Post)
@@ -2506,6 +2506,11 @@ class PostRepository:
                         f"%{search}%"
                     )
                 )
+            )
+
+        if status is not None:
+            statement = statement.where(
+                Post.status == status
             )
 
         statement = (
@@ -2526,6 +2531,7 @@ class PostRepository:
     def count(
         self,
         search: str = "",
+        status: str | None = None,
     ) -> int:
         statement = (
             select(
@@ -2541,6 +2547,11 @@ class PostRepository:
                         f"%{search}%"
                     )
                 )
+            )
+
+        if status is not None:
+            statement = statement.where(
+                Post.status == status
             )
 
         result = self.db.scalar(
@@ -2607,7 +2618,6 @@ class PostRepository:
         self.db.add(post)
         self.db.flush()
         self.db.refresh(post)
-
         return post
 
     def update(
@@ -2616,7 +2626,6 @@ class PostRepository:
     ) -> Post:
         self.db.flush()
         self.db.refresh(post)
-
         return post
 
     def delete(
@@ -2632,7 +2641,7 @@ class PostRepository:
 
 ## File: `app/repositories/user_repository.py`
 
-**Size:** 3,258 bytes | **Lines included:** 174 | **Secret values redacted:** 0
+**Size:** 3,562 bytes | **Lines included:** 186 | **Secret values redacted:** 0
 
 ```python
 from sqlalchemy import (
@@ -2662,6 +2671,7 @@ class UserRepository:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        role: str | None = None,
     ) -> list[User]:
         statement = (
             select(User)
@@ -2690,6 +2700,11 @@ class UserRepository:
                 )
             )
 
+        if role is not None:
+            statement = statement.where(
+                User.role == role
+            )
+
         statement = (
             statement
             .order_by(
@@ -2708,6 +2723,7 @@ class UserRepository:
     def count(
         self,
         search: str = "",
+        role: str | None = None,
     ) -> int:
         statement = (
             select(
@@ -2732,6 +2748,11 @@ class UserRepository:
                         ),
                     )
                 )
+            )
+
+        if role is not None:
+            statement = statement.where(
+                User.role == role
             )
 
         result = self.db.scalar(
@@ -3202,9 +3223,11 @@ def delete_post(
 
 ## File: `app/routers/user.py`
 
-**Size:** 4,699 bytes | **Lines included:** 272 | **Secret values redacted:** 0
+**Size:** 4,891 bytes | **Lines included:** 279 | **Secret values redacted:** 0
 
 ```python
+from typing import Literal
+
 from fastapi import (
     APIRouter,
     Depends,
@@ -3279,6 +3302,10 @@ def get_users(
             "Tìm kiếm theo tên hoặc email"
         ),
     ),
+    role: Literal["user", "admin"] | None = Query(
+        default=None,
+        description="Lọc theo vai trò user hoặc admin",
+    ),
     service: UserService = Depends(
         get_user_service
     ),
@@ -3291,6 +3318,7 @@ def get_users(
             limit=limit,
             offset=offset,
             search=search,
+            role=role,
         )
     )
 
@@ -4147,7 +4175,7 @@ class PostService:
 
 ## File: `app/services/user_service.py`
 
-**Size:** 5,944 bytes | **Lines included:** 274 | **Secret values redacted:** 1
+**Size:** 6,028 bytes | **Lines included:** 277 | **Secret values redacted:** 1
 
 ```python
 from typing import NoReturn
@@ -4179,23 +4207,26 @@ class UserService:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        role: str | None = None,
     ) -> tuple[list[User], int]:
         users = (
             self.repository.get_all(
                 limit=limit,
                 offset=offset,
                 search=search,
+                role=role,
             )
         )
 
         total = (
             self.repository.count(
-                search=search
+                search=search,
+                role=role,
             )
         )
 
         return users, total
-    
+
     def get_user(
         self,
         user_id: int,
@@ -7936,7 +7967,7 @@ def test_posts_pagination_headers(
 
 ## File: `tests/api/test_posts.py`
 
-**Size:** 6,099 bytes | **Lines included:** 287 | **Secret values redacted:** 3
+**Size:** 7,539 bytes | **Lines included:** 345 | **Secret values redacted:** 3
 
 ```python
 def create_user(client, name, email):
@@ -8225,6 +8256,65 @@ def test_create_post_invalid_title(client):
 
     assert response.status_code == 422
 
+def test_public_post_list_only_published(user_client):
+    # Create published post
+    published = user_client.post(
+        "/posts/",
+        json={
+            "title": "Public Article",
+            "status": "published",
+        },
+    )
+    assert published.status_code == 201
+
+    # Create draft post
+    draft = user_client.post(
+        "/posts/",
+        json={
+            "title": "Private Draft",
+            "status": "draft",
+        },
+    )
+    assert draft.status_code == 201
+
+    # Remove authentication
+    user_client.headers.pop("Authorization", None)
+
+    # Guest accesses the public list
+    response = user_client.get("/posts/")
+
+    assert response.status_code == 200
+
+    returned_ids = {
+        post["id"]
+        for post in response.json()
+    }
+
+    assert published.json()["id"] in returned_ids
+    assert draft.json()["id"] not in returned_ids
+
+    # Pagination must not count hidden drafts
+    assert response.headers["X-Total-Count"] == "1"
+
+
+def test_public_cannot_read_draft_by_id(user_client):
+    draft = user_client.post(
+        "/posts/",
+        json={
+            "title": "Private Draft",
+            "status": "draft",
+        },
+    )
+
+    assert draft.status_code == 201
+    post_id = draft.json()["id"]
+
+    # Guest must not access a private draft
+    user_client.headers.pop("Authorization", None)
+
+    response = user_client.get(f"/posts/{post_id}")
+
+    assert response.status_code == 404
 ```
 
 
@@ -12547,7 +12637,7 @@ def response(
 
 ## File: `Dockerfile`
 
-**Size:** 527 bytes | **Lines included:** 22 | **Secret values redacted:** 0
+**Size:** 742 bytes | **Lines included:** 29 | **Secret values redacted:** 0
 
 ```dockerfile
 FROM python:3.12-slim
@@ -12556,10 +12646,17 @@ WORKDIR /app
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
+# Required by Playwright's Node.js driver
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt requirements-dev.txt ./
 
 RUN pip install --no-cache-dir -r requirements-dev.txt
 
+# Install Firefox and browser dependencies
 RUN playwright install --with-deps firefox
 
 COPY . .
@@ -15057,165 +15154,6 @@ print(df["total_users"].sum())
 
 ---
 
-## File: `practice/pandas_numpy_lesson1.py`
-
-**Size:** 3,234 bytes | **Lines included:** 149 | **Secret values redacted:** 0
-
-```python
-import numpy as np
-import pandas as pd
-
-from sqlalchemy import select
-
-from app.database import SessionLocal
-from app.models.user import User
-
-
-# ==========================================
-# 1. Lấy User từ PostgreSQL
-# ==========================================
-
-with SessionLocal() as db:
-    users = db.scalars(
-        select(User)
-    ).all()
-
-
-# ==========================================
-# 2. SQLAlchemy objects -> Pandas DataFrame
-# ==========================================
-
-data = []
-
-for user in users:
-    data.append(
-        {
-            "id": user.id,
-            "name": user.name,
-            "email": user.email,
-            "role": user.role,
-            "full_name": user.full_name,
-        }
-    )
-
-df = pd.DataFrame(data)
-
-
-# ==========================================
-# 3. Xem DataFrame
-# ==========================================
-
-print("\n========== DATAFRAME ==========")
-print(df)
-
-
-# ==========================================
-# 4. Kích thước DataFrame
-# ==========================================
-
-print("\n========== SHAPE ==========")
-print(df.shape)
-
-
-# ==========================================
-# 5. Tên các cột
-# ==========================================
-
-print("\n========== COLUMNS ==========")
-print(df.columns)
-
-
-# ==========================================
-# 6. Kiểu dữ liệu
-# ==========================================
-
-print("\n========== DTYPES ==========")
-print(df.dtypes)
-
-
-# ==========================================
-# 7. 5 dòng đầu
-# ==========================================
-
-print("\n========== HEAD ==========")
-print(df.head())
-
-
-# ==========================================
-# 8. Thống kê cơ bản
-# ==========================================
-
-print("\n========== DESCRIBE ==========")
-print(df.describe())
-
-
-# ==========================================
-# 9. Đếm User theo Role
-# ==========================================
-
-print("\n========== USERS BY ROLE ==========")
-print(df["role"].value_counts())
-
-
-# ==========================================
-# 10. Kiểm tra dữ liệu thiếu
-# ==========================================
-
-print("\n========== MISSING VALUES ==========")
-print(df.isna().sum())
-
-
-# ==========================================
-# 11. Lấy riêng cột name
-# ==========================================
-
-print("\n========== NAMES ==========")
-print(df["name"])
-
-
-# ==========================================
-# 12. Lấy nhiều cột
-# ==========================================
-
-print("\n========== NAME + ROLE ==========")
-
-print(
-    df[
-        [
-            "name",
-            "role",
-        ]
-    ]
-)
-
-
-# ==========================================
-# 13. Chuyển User ID sang NumPy array
-# ==========================================
-
-user_ids = df["id"].to_numpy()
-
-print("\n========== NUMPY USER IDS ==========")
-print(user_ids)
-
-
-# ==========================================
-# 14. NumPy statistics
-# ==========================================
-
-print("\n========== NUMPY STATISTICS ==========")
-
-print("Mean   :", np.mean(user_ids))
-print("Median :", np.median(user_ids))
-print("Min    :", np.min(user_ids))
-print("Max    :", np.max(user_ids))
-print("Sum    :", np.sum(user_ids))
-print("Std    :", np.std(user_ids))
-```
-
-
----
-
 ## File: `pytest.ini`
 
 **Size:** 295 bytes | **Lines included:** 18 | **Secret values redacted:** 0
@@ -15239,6 +15177,53 @@ markers =
 
 filterwarnings =
     ignore::DeprecationWarning:starlette.*
+```
+
+
+---
+
+## File: `requirements-dev.txt`
+
+**Size:** 117 bytes | **Lines included:** 13 | **Secret values redacted:** 0
+
+```text
+-r requirements.txt
+
+pytest
+pytest-cov
+httpx
+black
+isort
+flake8
+mypy
+alembic
+pytest-playwright
+pytest-html
+playwright
+```
+
+
+---
+
+## File: `test_connection.py`
+
+**Size:** 268 bytes | **Lines included:** 14 | **Secret values redacted:** 0
+
+```python
+from app.database import engine
+
+try:
+    connection = engine.connect()
+
+    print("Connected PostgreSQL successfully!")
+
+    connection.close()
+
+except Exception as e:
+    print(e)
+
+# Tạo migration initial mới
+# alembic revision --autogenerate -m "initial schema"
 ```
 
 

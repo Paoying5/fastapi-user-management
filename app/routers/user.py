@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import (
     APIRouter,
     Depends,
@@ -5,8 +7,6 @@ from fastapi import (
     Response,
     status,
 )
-
-from typing import Literal
 
 from app.dependencies import (
     get_admin_user,
@@ -74,6 +74,10 @@ def get_users(
             "Tìm kiếm theo tên hoặc email"
         ),
     ),
+    role: Literal["user", "admin"] | None = Query(
+        default=None,
+        description="Lọc theo vai trò user hoặc admin",
+    ),
     service: UserService = Depends(
         get_user_service
     ),
@@ -86,6 +90,7 @@ def get_users(
             limit=limit,
             offset=offset,
             search=search,
+            role=role,
         )
     )
 

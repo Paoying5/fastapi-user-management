@@ -117,7 +117,6 @@ class UserRepository:
             result or 0
         )
 
-
     def get_by_id(
         self,
         user_id: int,
