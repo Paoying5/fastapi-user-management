@@ -40,5 +40,26 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  streamlit:
+    build:
+      context: ./streamlit_app
+      dockerfile: Dockerfile
+
+    container_name: fastapi-streamlit
+
+    restart: unless-stopped
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      DATABASE_URL: "${DATABASE_URL}"
+
+    volumes:
+      - ./streamlit_app:/app
+
+    depends_on:
+      - postgres
+
 volumes:
   postgres_data:

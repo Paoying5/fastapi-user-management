@@ -1,4 +1,4 @@
-with cohort_user as(
+WITH cohort_users AS (
     select id, role, created_at
     from users
     where email like 'analytics\_user\_%@example.com' ESCAPE '\'
