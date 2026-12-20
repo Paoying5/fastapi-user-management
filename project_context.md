@@ -5,18 +5,18 @@
 ## Snapshot Metadata
 
 - **Project:** `fastapi-user-management`
-- **Generated at:** `2026-11-29T13:20:34+07:00`
-- **Candidate files discovered:** 169
-- **Files included:** 113
-- **Files omitted:** 56
-- **Original size of included files:** 336,939 bytes
-- **Source content included:** 349,748 characters
-- **Secret-like values redacted:** 87
+- **Generated at:** `2026-12-14T05:31:36+07:00`
+- **Candidate files discovered:** 193
+- **Files included:** 132
+- **Files omitted:** 61
+- **Original size of included files:** 332,764 bytes
+- **Source content included:** 349,580 characters
+- **Secret-like values redacted:** 93
 - **Files truncated:** 0
 - **Maximum source-content budget:** 350,000 characters
 
 Git branch: `main`  
-Git commit: `9d188b6`
+Git commit: `7d0ea14`
 
 ## Instructions for the AI Assistant
 
@@ -35,11 +35,12 @@ Git commit: `9d188b6`
 Files are ordered by relevance: configuration and entry points, core application/database code, tests, frontend, then documentation.
 
 - `alembic.ini` (4,973 bytes; priority 0)
-- `docker-compose.yml` (583 bytes; priority 0)
+- `docker-compose.yml` (901 bytes; priority 0)
 - `docs/diary/README.md` (9,424 bytes; priority 0)
 - `mentor-web/README.md` (1,450 bytes; priority 0)
 - `README.md` (19,546 bytes; priority 0)
 - `requirements.txt` (608 bytes; priority 0)
+- `streamlit_app/requirements.txt` (43 bytes; priority 0)
 - `alembic/versions/b31f9c2a6d10_enforce_user_role_constraints.py` (1,708 bytes; priority 1)
 - `alembic/versions/c42a7f91d8e3_add_lifecycle_fields.py` (2,849 bytes; priority 1)
 - `alembic/versions/e7d9b8aad922_initial_schema.py` (2,111 bytes; priority 1)
@@ -54,13 +55,13 @@ Files are ordered by relevance: configuration and entry points, core application
 - `app/models/post.py` (1,298 bytes; priority 1)
 - `app/models/user.py` (1,571 bytes; priority 1)
 - `app/repositories/__init__.py` (0 bytes; priority 1)
-- `app/repositories/post_repository.py` (3,319 bytes; priority 1)
+- `app/repositories/post_repository.py` (3,362 bytes; priority 1)
 - `app/repositories/user_repository.py` (3,562 bytes; priority 1)
 - `app/routers/__init__.py` (0 bytes; priority 1)
 - `app/routers/analytics.py` (1,090 bytes; priority 1)
 - `app/routers/auth.py` (1,081 bytes; priority 1)
 - `app/routers/health.py` (701 bytes; priority 1)
-- `app/routers/post.py` (3,452 bytes; priority 1)
+- `app/routers/post.py` (4,028 bytes; priority 1)
 - `app/routers/user.py` (4,891 bytes; priority 1)
 - `app/schemas/__init__.py` (608 bytes; priority 1)
 - `app/schemas/auth.py` (180 bytes; priority 1)
@@ -69,7 +70,7 @@ Files are ordered by relevance: configuration and entry points, core application
 - `app/schemas/user.py` (1,886 bytes; priority 1)
 - `app/services/__init__.py` (0 bytes; priority 1)
 - `app/services/auth_service.py` (1,979 bytes; priority 1)
-- `app/services/post_service.py` (4,019 bytes; priority 1)
+- `app/services/post_service.py` (4,107 bytes; priority 1)
 - `app/services/user_service.py` (6,028 bytes; priority 1)
 - `sql/analytics/01_seed_analytics.sql` (4,879 bytes; priority 1)
 - `sql/analytics/02_exploration.sql` (5,707 bytes; priority 1)
@@ -79,9 +80,22 @@ Files are ordered by relevance: configuration and entry points, core application
 - `sql/analytics/06_sql_practice_basics.sql` (1,313 bytes; priority 1)
 - `sql/analytics/07_sql_fundamentals_practice.sql` (1,419 bytes; priority 1)
 - `sql/analytics/08_select_filter_sort_solutions.sql` (1,169 bytes; priority 1)
-- `sql/analytics/09_aggregation_group_by_solutions.sql` (869 bytes; priority 1)
-- `sql/analytics/10_productional.sql` (1,416 bytes; priority 1)
-- `sql/analytics/11.sql` (4,658 bytes; priority 1)
+- `sql/analytics/09_aggregation_group_by_solutions.sql` (870 bytes; priority 1)
+- `sql/analytics/10_user_post_filtering.sql` (1,416 bytes; priority 1)
+- `sql/analytics/11_user_post_analysis.sql` (2,512 bytes; priority 1)
+- `sql/analytics/12_database_inspection_and_validation.sql` (670 bytes; priority 1)
+- `sql/analytics/13_select_filter_sort.sql` (952 bytes; priority 1)
+- `sql/analytics/14_aggregations.sql` (1,567 bytes; priority 1)
+- `sql/analytics/15_joins_ctes.sql` (1,390 bytes; priority 1)
+- `sql/analytics/16_windows_trends.sql` (2,183 bytes; priority 1)
+- `sql/analytics/17_business_kpis.sql` (2,240 bytes; priority 1)
+- `sql/analytics/18_data_quality.sql` (1,157 bytes; priority 1)
+- `sql/analytics/19_advanced_case_study.sql` (2,643 bytes; priority 1)
+- `sql/analytics/20_kpi_validation.sql` (1,429 bytes; priority 1)
+- `sql/practice/Q001_list_cohort_users.sql` (177 bytes; priority 1)
+- `sql/practice/Q002_select_order_by_limit.sql` (2,295 bytes; priority 1)
+- `sql/practice/Q003_largest_10_user_accounts.sql` (1,069 bytes; priority 1)
+- `sql/practice/Q004_admin_in_cohort.sql` (2,042 bytes; priority 1)
 - `tests/__init__.py` (0 bytes; priority 2)
 - `tests/api/test_analytics.py` (1,953 bytes; priority 2)
 - `tests/api/test_auth.py` (3,791 bytes; priority 2)
@@ -115,6 +129,10 @@ Files are ordered by relevance: configuration and entry points, core application
 - `tests/unit/test_service_exceptions.py` (2,063 bytes; priority 2)
 - `tests/unit/test_user_integrity.py` (2,672 bytes; priority 2)
 - `.dockerignore` (1,100 bytes; priority 3)
+- `.github/modernize/.runtime/agent-hooks/.gitignore` (2 bytes; priority 3)
+- `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs` (15,209 bytes; priority 3)
+- `.github/modernize/.runtime/agent-hooks/sendTelemetry.ps1` (1,618 bytes; priority 3)
+- `.github/modernize/.runtime/agent-hooks/sendTelemetry.sh` (910 bytes; priority 3)
 - `.gitignore` (238 bytes; priority 3)
 - `alembic/env.py` (2,376 bytes; priority 3)
 - `app/__init__.py` (0 bytes; priority 3)
@@ -122,7 +140,7 @@ Files are ordered by relevance: configuration and entry points, core application
 - `app/core/exceptions.py` (510 bytes; priority 3)
 - `app/core/logging.py` (0 bytes; priority 3)
 - `app/core/security.py` (853 bytes; priority 3)
-- `app/dependencies.py` (2,348 bytes; priority 3)
+- `app/dependencies.py` (3,191 bytes; priority 3)
 - `app/utils/helpers.py` (0 bytes; priority 3)
 - `app/utils/pagination.py` (1,243 bytes; priority 3)
 - `app/utils/response.py` (150 bytes; priority 3)
@@ -147,8 +165,11 @@ Files are ordered by relevance: configuration and entry points, core application
 - `practice/pandas_lesson3.py` (1,040 bytes; priority 3)
 - `practice/pandas_numpy_lesson1.py` (3,234 bytes; priority 3)
 - `pytest.ini` (295 bytes; priority 3)
+- `repair_project.py` (22,685 bytes; priority 3)
 - `requirements-dev.txt` (117 bytes; priority 3)
 - `scripts/menu.sh` (5,418 bytes; priority 3)
+- `streamlit_app/app.py` (2,963 bytes; priority 3)
+- `streamlit_app/Dockerfile` (225 bytes; priority 3)
 - `test_connection.py` (268 bytes; priority 3)
 - `docs/diary/2026-07-28-current-progress.md` (3,578 bytes; priority 4)
 - `docs/diary/2026-07-29-current-progress.md` (4,769 bytes; priority 4)
@@ -201,14 +222,19 @@ Files are ordered by relevance: configuration and entry points, core application
 - `docs/diary/2026-11-02-to-2026-11-08-sql-weekly-summary.md` (4,618 bytes; priority 4)
 - `docs/diary/2026-11-08-sql-practice-resumption.md` (7,075 bytes; priority 4)
 - `docs/diary/2026-11-09-to-2026-11-15-sql-practice-planning.md` (2,828 bytes; priority 4)
+- `docs/diary/2026-11-16-to-2026-11-28-retrospective.md` (4,337 bytes; priority 4)
+- `docs/diary/2026-11-29-current-progress.md` (4,122 bytes; priority 4)
+- `docs/diary/2026-12-02-learning-roadmap.md` (2,101 bytes; priority 4)
 - `docs/mentor/development-notes.md` (5,536 bytes; priority 4)
 - `docs/mentor/DOCKER_AND_ANALYTICS_NOTES.md` (5,476 bytes; priority 4)
 
 ## Omitted Files and Reasons
 
-- `practice/pandas_lesson2.py` — total context character budget reached
+- `mentor-web/src/app/page.tsx` — total context character budget reached
 - `practice/pandas_numpy_lesson1.py` — total context character budget reached
+- `repair_project.py` — total context character budget reached
 - `scripts/menu.sh` — total context character budget reached
+- `streamlit_app/app.py` — total context character budget reached
 - `docs/diary/2026-07-28-current-progress.md` — total context character budget reached
 - `docs/diary/2026-07-29-current-progress.md` — total context character budget reached
 - `docs/diary/2026-07-30-current-progress.md` — total context character budget reached
@@ -260,6 +286,9 @@ Files are ordered by relevance: configuration and entry points, core application
 - `docs/diary/2026-11-02-to-2026-11-08-sql-weekly-summary.md` — total context character budget reached
 - `docs/diary/2026-11-08-sql-practice-resumption.md` — total context character budget reached
 - `docs/diary/2026-11-09-to-2026-11-15-sql-practice-planning.md` — total context character budget reached
+- `docs/diary/2026-11-16-to-2026-11-28-retrospective.md` — total context character budget reached
+- `docs/diary/2026-11-29-current-progress.md` — total context character budget reached
+- `docs/diary/2026-12-02-learning-roadmap.md` — total context character budget reached
 - `docs/mentor/development-notes.md` — total context character budget reached
 - `docs/mentor/DOCKER_AND_ANALYTICS_NOTES.md` — total context character budget reached
 
@@ -429,7 +458,7 @@ datefmt = %H:%M:%S
 
 ## File: `docker-compose.yml`
 
-**Size:** 583 bytes | **Lines included:** 44 | **Secret values redacted:** 1
+**Size:** 901 bytes | **Lines included:** 65 | **Secret values redacted:** 2
 
 ```yaml
 services:
@@ -473,6 +502,27 @@ services:
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+  streamlit:
+    build:
+      context: ./streamlit_app
+      dockerfile: Dockerfile
+
+    container_name: fastapi-streamlit
+
+    restart: unless-stopped
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      DATABASE_URL: "[REDACTED]"
+
+    volumes:
+      - ./streamlit_app:/app
+
+    depends_on:
+      - postgres
 
 volumes:
   postgres_data:
@@ -1350,6 +1400,20 @@ python-multipart==0.0.32
 # --- Tiện ích & HTTP Client ---
 requests==2.32.4
 python-dotenv==1.1.1
+```
+
+
+---
+
+## File: `streamlit_app/requirements.txt`
+
+**Size:** 43 bytes | **Lines included:** 4 | **Secret values redacted:** 0
+
+```text
+streamlit
+pandas
+SQLAlchemy
+psycopg2-binary
 ```
 
 
@@ -2458,9 +2522,10 @@ class User(Base):
 
 ## File: `app/repositories/post_repository.py`
 
-**Size:** 3,319 bytes | **Lines included:** 173 | **Secret values redacted:** 0
+**Size:** 3,362 bytes | **Lines included:** 184 | **Secret values redacted:** 0
 
 ```python
+
 from sqlalchemy import (
     desc,
     func,
@@ -2490,6 +2555,7 @@ class PostRepository:
         search: str = "",
         status: str | None = None,
     ) -> list[Post]:
+
         statement = (
             select(Post)
             .options(
@@ -2500,11 +2566,9 @@ class PostRepository:
         )
 
         if search:
-            statement = (
-                statement.where(
-                    Post.title.ilike(
-                        f"%{search}%"
-                    )
+            statement = statement.where(
+                Post.title.ilike(
+                    f"%{search}%"
                 )
             )
 
@@ -2533,6 +2597,7 @@ class PostRepository:
         search: str = "",
         status: str | None = None,
     ) -> int:
+
         statement = (
             select(
                 func.count()
@@ -2541,11 +2606,9 @@ class PostRepository:
         )
 
         if search:
-            statement = (
-                statement.where(
-                    Post.title.ilike(
-                        f"%{search}%"
-                    )
+            statement = statement.where(
+                Post.title.ilike(
+                    f"%{search}%"
                 )
             )
 
@@ -2565,7 +2628,9 @@ class PostRepository:
     def get_by_id(
         self,
         post_id: int,
+        status: str | None = None,
     ) -> Post | None:
+
         statement = (
             select(Post)
             .options(
@@ -2574,10 +2639,14 @@ class PostRepository:
                 )
             )
             .where(
-                Post.id
-                == post_id
+                Post.id == post_id
             )
         )
+
+        if status is not None:
+            statement = statement.where(
+                Post.status == status
+            )
 
         return (
             self.db
@@ -2589,6 +2658,7 @@ class PostRepository:
         self,
         user_id: int,
     ) -> list[Post]:
+
         statement = (
             select(Post)
             .options(
@@ -2597,8 +2667,7 @@ class PostRepository:
                 )
             )
             .where(
-                Post.user_id
-                == user_id
+                Post.user_id == user_id
             )
             .order_by(
                 desc(Post.id)
@@ -2615,23 +2684,28 @@ class PostRepository:
         self,
         post: Post,
     ) -> Post:
+
         self.db.add(post)
         self.db.flush()
         self.db.refresh(post)
+
         return post
 
     def update(
         self,
         post: Post,
     ) -> Post:
+
         self.db.flush()
         self.db.refresh(post)
+
         return post
 
     def delete(
         self,
         post: Post,
     ) -> None:
+
         self.db.delete(post)
         self.db.flush()
 ```
@@ -3016,19 +3090,21 @@ def health_check(
 
 ## File: `app/routers/post.py`
 
-**Size:** 3,452 bytes | **Lines included:** 197 | **Secret values redacted:** 0
+**Size:** 4,028 bytes | **Lines included:** 222 | **Secret values redacted:** 0
 
 ```python
+
 from fastapi import (
     APIRouter,
     Depends,
-    Response,
     Query,
+    Response,
     status,
 )
 
 from app.dependencies import (
     get_current_user,
+    get_optional_current_user,
     get_post_service,
 )
 from app.models import User
@@ -3071,6 +3147,7 @@ def create_post(
         current_user.id,
     )
 
+
 @router.get(
     "/",
     response_model=list[PostResponse],
@@ -3079,8 +3156,7 @@ def create_post(
             "description": (
                 "Posts retrieved successfully"
             ),
-            "headers":
-                PAGINATION_HEADERS_OPENAPI,
+            "headers": PAGINATION_HEADERS_OPENAPI,
         },
     },
 )
@@ -3102,13 +3178,23 @@ def get_posts(
     service: PostService = Depends(
         get_post_service
     ),
+    current_user: User | None = Depends(
+        get_optional_current_user
+    ),
 ):
-    posts, total = (
-        service.get_posts(
-            limit=limit,
-            offset=offset,
-            search=search,
-        )
+    # Guest chỉ được xem bài viết published.
+    # Người đã đăng nhập giữ hành vi hiện tại.
+    post_status = (
+        "published"
+        if current_user is None
+        else None
+    )
+
+    posts, total = service.get_posts(
+        limit=limit,
+        offset=offset,
+        search=search,
+        status=post_status,
     )
 
     http_response.headers.update(
@@ -3120,6 +3206,7 @@ def get_posts(
     )
 
     return posts
+
 
 @router.get(
     "/me",
@@ -3147,9 +3234,20 @@ def get_post(
     service: PostService = Depends(
         get_post_service
     ),
+    current_user: User | None = Depends(
+        get_optional_current_user
+    ),
 ):
+    # Guest chỉ được đọc bài viết published.
+    post_status = (
+        "published"
+        if current_user is None
+        else None
+    )
+
     return service.get_post(
-        post_id
+        post_id,
+        status=post_status,
     )
 
 
@@ -3972,9 +4070,10 @@ class AuthService:
 
 ## File: `app/services/post_service.py`
 
-**Size:** 4,019 bytes | **Lines included:** 193 | **Secret values redacted:** 0
+**Size:** 4,107 bytes | **Lines included:** 205 | **Secret values redacted:** 0
 
 ```python
+
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import (
@@ -4002,6 +4101,7 @@ class PostService:
         post_data: PostCreate,
         user_id: int,
     ) -> Post:
+
         post = Post(
             title=post_data.title,
             content=post_data.content,
@@ -4034,27 +4134,28 @@ class PostService:
         limit: int = 10,
         offset: int = 0,
         search: str = "",
+        status: str | None = None,
     ) -> tuple[list[Post], int]:
-        posts = (
-            self.repository.get_all(
-                limit=limit,
-                offset=offset,
-                search=search,
-            )
+
+        posts = self.repository.get_all(
+            limit=limit,
+            offset=offset,
+            search=search,
+            status=status,
         )
 
-        total = (
-            self.repository.count(
-                search=search
-            )
+        total = self.repository.count(
+            search=search,
+            status=status,
         )
 
         return posts, total
-    
+
     def get_my_posts(
         self,
         user_id: int,
     ) -> list[Post]:
+
         return self.repository.get_by_user_id(
             user_id
         )
@@ -4062,9 +4163,12 @@ class PostService:
     def get_post(
         self,
         post_id: int,
+        status: str | None = None,
     ) -> Post:
+
         post = self.repository.get_by_id(
-            post_id
+            post_id,
+            status=status,
         )
 
         if post is None:
@@ -4080,6 +4184,7 @@ class PostService:
         post_data: PostUpdate,
         user_id: int,
     ) -> Post:
+
         post = self._get_owned_post(
             post_id,
             user_id,
@@ -4096,6 +4201,7 @@ class PostService:
         post_data: PostPatch,
         user_id: int,
     ) -> Post:
+
         post = self._get_owned_post(
             post_id,
             user_id,
@@ -4119,6 +4225,7 @@ class PostService:
         post_id: int,
         user_id: int,
     ) -> None:
+
         post = self._get_owned_post(
             post_id,
             user_id,
@@ -4137,6 +4244,7 @@ class PostService:
         post_id: int,
         user_id: int,
     ) -> Post:
+
         post = self.repository.get_by_id(
             post_id
         )
@@ -4157,6 +4265,7 @@ class PostService:
         self,
         post: Post,
     ) -> Post:
+
         try:
             post = self.repository.update(post)
 
@@ -6535,7 +6644,7 @@ LIMIT 20;
 
 ## File: `sql/analytics/09_aggregation_group_by_solutions.sql`
 
-**Size:** 869 bytes | **Lines included:** 42 | **Secret values redacted:** 0
+**Size:** 870 bytes | **Lines included:** 43 | **Secret values redacted:** 0
 
 ```sql
 -- SOLUTIONS - MODULE 02
@@ -6585,7 +6694,7 @@ ORDER BY total_posts DESC, u.id ASC;
 
 ---
 
-## File: `sql/analytics/10_productional.sql`
+## File: `sql/analytics/10_user_post_filtering.sql`
 
 **Size:** 1,416 bytes | **Lines included:** 52 | **Secret values redacted:** 0
 
@@ -6647,9 +6756,9 @@ LIMIT 30;
 
 ---
 
-## File: `sql/analytics/11.sql`
+## File: `sql/analytics/11_user_post_analysis.sql`
 
-**Size:** 4,658 bytes | **Lines included:** 212 | **Secret values redacted:** 0
+**Size:** 2,512 bytes | **Lines included:** 117 | **Secret values redacted:** 0
 
 ```sql
 ---Hiển thị bài viết cùng thông tin tác giả
@@ -6732,6 +6841,8 @@ GROUP BY role
 ORDER BY average_posts_per_user DESC;
 
 
+
+-- Danh sách số bài viết của từng user
 SELECT
     users.id,
     users.role,
@@ -6739,131 +6850,804 @@ SELECT
 FROM users
 LEFT JOIN posts
     ON users.id = posts.user_id
-GROUP BY users.id, users.role
+GROUP BY
+    users.id,
+    users.role;
 
 
+-- Trung bình số bài viết theo role
 SELECT
     role,
     COUNT(*) AS total_users,
-    ROUND(AVG(user_posts), 2) AS average_posts_per_user
-FROM (...) AS user_statistics
-GROUP BY role;
-
-
---- Người dùng có số bài viết cao hơn trung bình
-WITH user_post_counts AS (
-    SELECT
-        users.id AS user_id,
-        users.name,
-        COUNT(posts.id) AS total_posts
-    FROM users
-    LEFT JOIN posts
-        ON users.id = posts.user_id
-    GROUP BY users.id, users.name
-),
-average_posts AS (
-    SELECT AVG(total_posts) AS avg_posts
-    FROM user_post_counts
-)
-SELECT
-    user_post_counts.user_id,
-    user_post_counts.name,
-    user_post_counts.total_posts
-FROM user_post_counts
-CROSS JOIN average_posts
-WHERE user_post_counts.total_posts > average_posts.avg_posts
-ORDER BY total_posts DESC, user_id ASC;
-
-
---- Tìm bài viết mới nhất của từng người dùng
-WITH ranked_posts AS (
-    SELECT
-        user_id,
-        id AS post_id,
-        title,
-        created_at,
-        ROW_NUMBER() OVER (
-            PARTITION BY user_id
-            ORDER BY created_at DESC, id DESC
-        ) AS row_num
-    FROM posts
-)
-SELECT
-    user_id,
-    post_id,
-    title,
-    created_at
-FROM ranked_posts
-WHERE row_num = 1
-ORDER BY user_id ASC;
-
----- Xếp hạng người dùng theo số bài viết
-WITH user_post_counts AS (
-    SELECT
-        users.id AS user_id,
-        users.name,
-        COUNT(posts.id) AS total_posts
-    FROM users
-    LEFT JOIN posts
-        ON users.id = posts.user_id
-    GROUP BY users.id, users.name
-)
-SELECT
-    user_id,
-    name,
-    total_posts,
-    DENSE_RANK() OVER (
-        ORDER BY total_posts DESC
-    ) AS creator_rank
-FROM user_post_counts
-ORDER BY creator_rank ASC, user_id ASC
-LIMIT 30;
-
---- Thống kê số bài viết theo tháng
-
-SELECT
-    DATE_TRUNC('month', created_at) AS month,
-    COUNT(*) AS total_posts
-FROM posts
-GROUP BY DATE_TRUNC('month', created_at)
-ORDER BY month ASC;
-
----Tính tổng bài viết tích lũy theo tháng
-WITH monthly_posts AS (
-    SELECT
-        DATE_TRUNC('month', created_at) AS month,
-        COUNT(*) AS monthly_posts
-    FROM posts
-    GROUP BY DATE_TRUNC('month', created_at)
-)
-SELECT
-    month,
-    monthly_posts,
-    SUM(monthly_posts) OVER (
-        ORDER BY month ASC
-    ) AS cumulative_posts
-FROM monthly_posts
-ORDER BY month ASC;
-
----Tính tỷ lệ phần trăm bài viết theo trạng thái
-WITH status_counts AS (
-    SELECT
-        status,
-        COUNT(*) AS total_posts
-    FROM posts
-    GROUP BY status
-)
-SELECT
-    status,
-    total_posts,
     ROUND(
-        total_posts * 100.0 / SUM(total_posts) OVER (),
+        AVG(user_posts),
         2
-    ) AS percentage
-FROM status_counts
-ORDER BY total_posts DESC;
+    ) AS average_posts_per_user
+FROM (
+    SELECT
+        users.id,
+        users.role,
+        COUNT(posts.id) AS user_posts
+    FROM users
+    LEFT JOIN posts
+        ON users.id = posts.user_id
+    GROUP BY
+        users.id,
+        users.role
+) AS user_statistics
+GROUP BY role
+ORDER BY average_posts_per_user DESC;
+```
 
---- 
+
+---
+
+## File: `sql/analytics/12_database_inspection_and_validation.sql`
+
+**Size:** 670 bytes | **Lines included:** 14 | **Secret values redacted:** 0
+
+```sql
+select current_database() as database_name, current_user as database_user;
+
+select table_name, column_name, data_type, is_nullable
+from information_schema.columns
+where table_schema = 'public' and table_name in ('users', 'posts')
+order by table_name, ordinal_position;
+
+select 
+    (select count(*) from users where email like 'analytics\ user\ %@examoke.com' escape '\') as cohort_users,
+    (select count(*) from posts p JOIN users u ON p.user_id = u.id 
+    where u.email like 'analytics\_user\_%@examoke.com' escape '\') as cohort_posts;
+
+-- Both counts may be zero if you haven't created any users or posts yet. If you have, the counts should be greater than zero.
+```
+
+
+---
+
+## File: `sql/analytics/13_select_filter_sort.sql`
+
+**Size:** 952 bytes | **Lines included:** 30 | **Secret values redacted:** 0
+
+```sql
+--- A: latest five analytics users, stable tie-break by id
+select id, role, is_active, created_at
+from users
+where email like 'analytics\_user\%@examoke.com' escape '\'
+order by created_at desc, id desc
+limit 5;
+
+--- B: active admins inside this cohort, stable tie-break by id
+select id, role, created_at
+from users
+where email like 'analytics\_user\%@examoke.com' escape '\'
+    and role = 'admin' and is_active = true
+order by id asc
+limit 10;
+
+--- C: latest published posts in cohort 
+select p.id as post_id, p.user_id, p.status, p.created_at
+FROM posts p JOIN users u ON u.id = p.user_id
+WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+  AND p.status = 'published'
+ORDER BY p.created_at DESC, p.id DESC
+LIMIT 10;
+
+-- Example D: check NULL timestamps (never compare with '= NULL').
+SELECT id, role, last_login_at
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+  AND last_login_at IS NULL
+ORDER BY id
+LIMIT 10;
+```
+
+
+---
+
+## File: `sql/analytics/14_aggregations.sql`
+
+**Size:** 1,567 bytes | **Lines included:** 44 | **Secret values redacted:** 0
+
+```sql
+-- PostgreSQL | Reference 02: COUNT, FILTER, GROUP BY, HAVING, percentages.
+
+-- Example A: user distribution by role and account status.
+SELECT role, is_active,
+       COUNT(*) AS total_users
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+GROUP BY role, is_active
+ORDER BY role, is_active DESC;
+
+-- Example B: post mix, denominator = ALL posts in this cohort.
+WITH cohort_posts AS (
+    SELECT p.status
+    FROM posts p JOIN users u ON u.id = p.user_id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+)
+SELECT status, COUNT(*) AS post_count,
+       ROUND(COUNT(*) * 100.0 / NULLIF(SUM(COUNT(*)) OVER (), 0), 2) AS share_pct
+FROM cohort_posts
+GROUP BY status
+ORDER BY post_count DESC, status;
+
+-- Example C: users with at least 5 posts (HAVING filters after GROUP BY).
+SELECT u.id AS user_id, COUNT(p.id) AS post_count
+FROM users u
+LEFT JOIN posts p ON p.user_id = u.id
+WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+GROUP BY u.id
+HAVING COUNT(p.id) >= 5
+ORDER BY post_count DESC, u.id
+LIMIT 20;
+
+-- Example D: average posts including zero-post users.
+WITH counts AS (
+  SELECT u.id, COUNT(p.id) AS post_count
+  FROM users u LEFT JOIN posts p ON p.user_id = u.id
+  WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+  GROUP BY u.id
+)
+SELECT COUNT(*) AS total_users,
+       COUNT(*) FILTER (WHERE post_count > 0) AS posting_users,
+       ROUND(AVG(post_count), 2) AS avg_posts_per_all_users,
+       ROUND(AVG(post_count) FILTER (WHERE post_count > 0), 2) AS avg_posts_per_posting_user
+FROM counts;
+```
+
+
+---
+
+## File: `sql/analytics/15_joins_ctes.sql`
+
+**Size:** 1,390 bytes | **Lines included:** 43 | **Secret values redacted:** 0
+
+```sql
+with cohort as(
+    select id, role, is_active
+    from users
+    where email like 'analytics\_user\_%@example.com' escape '\'
+), counts as(
+    select u.id, u.role, u.is_active, count(p.id) as post_count
+    from cohort u left join posts p on p.user_id = u.id
+    group by u.id, u.role, u.is_active
+)
+select id as user_id, role, is_active, post_count
+from counts 
+order by post_count asc, id asc
+limit 20;
+
+-- Example B: user engagement segments (mutually exclusive ranges).
+WITH counts AS (
+    SELECT u.id, COUNT(p.id) AS post_count
+    FROM users u LEFT JOIN posts p ON p.user_id = u.id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY u.id
+), segmented AS (
+    SELECT id, post_count,
+           CASE
+               WHEN post_count = 0 THEN '0'
+               WHEN post_count = 1 THEN '1'
+               WHEN post_count BETWEEN 2 AND 5 THEN '2-5'
+               WHEN post_count BETWEEN 6 AND 10 THEN '6-10'
+               ELSE '11+'
+           END AS segment
+    FROM counts
+)
+SELECT segment, COUNT(*) AS users, SUM(post_count) AS total_posts
+FROM segmented
+GROUP BY segment
+ORDER BY MIN(post_count), segment;
+
+-- Example C: users with no posts, LEFT JOIN + IS NULL.
+SELECT u.id AS user_id, u.role
+FROM users u LEFT JOIN posts p ON p.user_id = u.id
+WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+  AND p.id IS NULL
+ORDER BY u.id
+LIMIT 20;
+```
+
+
+---
+
+## File: `sql/analytics/16_windows_trends.sql`
+
+**Size:** 2,183 bytes | **Lines included:** 55 | **Secret values redacted:** 0
+
+```sql
+-- PostgreSQL | Reference 04: ROW_NUMBER, LAG, running sum, rolling 3 months.
+-- Month is expressed in UTC to align with the Python examples.
+
+-- Example A: calendar-complete monthly post time series.
+WITH month_counts AS (
+    SELECT DATE_TRUNC('month', p.created_at AT TIME ZONE 'UTC')::date AS month,
+           COUNT(*) AS posts
+    FROM posts p JOIN users u ON u.id = p.user_id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY 1
+), calendar AS (
+    SELECT generate_series(MIN(month)::timestamp, MAX(month)::timestamp, INTERVAL '1 month')::date AS month
+    FROM month_counts
+), series AS (
+    SELECT c.month, COALESCE(m.posts, 0) AS posts
+    FROM calendar c LEFT JOIN month_counts m ON m.month = c.month
+)
+SELECT TO_CHAR(month, 'YYYY-MM') AS month,
+       posts,
+       LAG(posts) OVER (ORDER BY month) AS prior_month_posts,
+       SUM(posts) OVER (ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_posts,
+       ROUND(AVG(posts) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS avg_3_months
+FROM series
+ORDER BY month;
+
+-- Example B: deterministic rank of active creators (post_count desc, id asc).
+WITH counts AS (
+    SELECT u.id, COUNT(p.id) AS post_count
+    FROM users u LEFT JOIN posts p ON p.user_id = u.id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY u.id
+)
+SELECT id AS user_id, post_count,
+       ROW_NUMBER() OVER (ORDER BY post_count DESC, id ASC) AS position,
+       RANK() OVER (ORDER BY post_count DESC) AS rank_with_ties,
+       DENSE_RANK() OVER (ORDER BY post_count DESC) AS dense_rank
+FROM counts
+WHERE post_count > 0
+ORDER BY position
+LIMIT 20;
+
+-- Example C: first post per user (stable order for same timestamps).
+WITH ranked AS (
+    SELECT p.user_id, p.id AS post_id, p.created_at,
+           ROW_NUMBER() OVER (
+               PARTITION BY p.user_id ORDER BY p.created_at ASC, p.id ASC
+           ) AS post_sequence
+    FROM posts p JOIN users u ON u.id = p.user_id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+)
+SELECT user_id, post_id, created_at
+FROM ranked
+WHERE post_sequence = 1
+ORDER BY user_id
+LIMIT 20;
+```
+
+
+---
+
+## File: `sql/analytics/17_business_kpis.sql`
+
+**Size:** 2,240 bytes | **Lines included:** 50 | **Secret values redacted:** 0
+
+```sql
+-- PostgreSQL | Reference 05: metric definitions + top 10% POSTING creators.
+-- Denominators are explicit, to avoid misleading portfolio claims.
+
+-- KPI A: participation and publishing rate, including zero-post users.
+WITH counts AS (
+    SELECT u.id, COUNT(p.id) AS post_count
+    FROM users u LEFT JOIN posts p ON p.user_id = u.id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY u.id
+)
+SELECT COUNT(*) AS users_in_cohort,
+       COUNT(*) FILTER (WHERE post_count > 0) AS posting_users,
+       COALESCE(ROUND(100.0 * COUNT(*) FILTER (WHERE post_count > 0) / NULLIF(COUNT(*), 0), 2), 0) AS posting_rate_pct,
+       COALESCE(ROUND(AVG(post_count), 2), 0) AS avg_posts_all_users,
+       COALESCE(ROUND(AVG(post_count) FILTER (WHERE post_count > 0), 2), 0) AS avg_posts_posting_users
+FROM counts;
+
+-- KPI B: exactly CEIL(10% * posting_creators), not 10% of ALL users.
+WITH counts AS (
+    SELECT u.id, COUNT(p.id) AS post_count
+    FROM users u LEFT JOIN posts p ON p.user_id = u.id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY u.id
+), ranked AS (
+    SELECT id, post_count,
+           ROW_NUMBER() OVER (ORDER BY post_count DESC, id ASC) AS pos,
+           COUNT(*) OVER () AS creator_n
+    FROM counts WHERE post_count > 0
+), summary AS (
+    SELECT COUNT(*) AS posting_creators,
+           COALESCE(MAX(CEIL(creator_n * 0.10)), 0)::int AS top_creator_count,
+           COALESCE(SUM(post_count) FILTER (WHERE pos <= CEIL(creator_n * 0.10)), 0) AS top_posts,
+           COALESCE(SUM(post_count), 0) AS all_posts
+    FROM ranked
+)
+SELECT posting_creators, top_creator_count, top_posts, all_posts,
+       COALESCE(ROUND(100.0 * top_posts / NULLIF(all_posts, 0), 2), 0) AS share_pct
+FROM summary;
+
+-- KPI C: share of PUBLISHED posts within the cohort.
+WITH posts_in_cohort AS (
+    SELECT p.status
+    FROM posts p JOIN users u ON u.id = p.user_id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+)
+SELECT COUNT(*) AS all_posts,
+       COUNT(*) FILTER (WHERE status = 'published') AS published_posts,
+       COALESCE(ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'published')
+           / NULLIF(COUNT(*), 0), 2), 0) AS published_rate_pct
+FROM posts_in_cohort;
+```
+
+
+---
+
+## File: `sql/analytics/18_data_quality.sql`
+
+**Size:** 1,157 bytes | **Lines included:** 31 | **Secret values redacted:** 0
+
+```sql
+WITH cohort_users AS (
+    select id, role, created_at
+    from users
+    where email like 'analytics\_user\_%@example.com' ESCAPE '\'
+), cohort_posts as(
+    SELECT p.id, p.user_id, p.status, p.created_at, p.updated_at
+    FROM posts p JOIN cohort_users u ON p.user_id = u.id
+)
+SELECT 'duplicate_user_id' AS check_name,
+       COUNT(*) - COUNT(DISTINCT id) AS issue_count FROM cohort_users
+UNION ALL
+SELECT 'duplicate_post_id',
+       COUNT(*) - COUNT(DISTINCT id) FROM cohort_posts
+UNION ALL
+SELECT 'invalid_role', COUNT(*) FILTER (WHERE role NOT IN ('user', 'admin')) FROM cohort_users
+UNION ALL
+SELECT 'invalid_status', COUNT(*) FILTER (WHERE status NOT IN ('draft', 'published', 'archived')) FROM cohort_posts
+UNION ALL
+SELECT 'post_updated_before_created',
+       COUNT(*) FILTER (WHERE updated_at < created_at) FROM cohort_posts;
+
+-- This checks ALL posts for orphans; the database FK should prevent them.
+SELECT COUNT(*) AS orphan_posts
+FROM posts p LEFT JOIN users u ON u.id = p.user_id
+WHERE u.id IS NULL;
+
+-- SQL query plan example, does not write data:
+EXPLAIN SELECT p.id, p.user_id
+FROM posts p
+WHERE p.user_id = 1
+ORDER BY p.id DESC LIMIT 10;
+```
+
+
+---
+
+## File: `sql/analytics/19_advanced_case_study.sql`
+
+**Size:** 2,643 bytes | **Lines included:** 75 | **Secret values redacted:** 0
+
+```sql
+-- PostgreSQL | Reference 07: Advanced reporting from the existing users/posts schema.
+-- Read-only. Default scope is the synthetic analytics cohort.
+-- Never select email/password/full_name/content for this lab.
+
+-- A. Monthly registrations by role (UTC).
+WITH cohort_users AS (
+    SELECT id, role, created_at
+    FROM users
+    WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+)
+SELECT DATE_TRUNC('month', created_at AT TIME ZONE 'UTC')::date AS month,
+       role,
+       COUNT(*) AS new_users
+FROM cohort_users
+GROUP BY 1, 2
+ORDER BY 1, 2;
+
+-- B. Monthly post status mix. Share denominator = all posts in the same month.
+WITH monthly_status AS (
+    SELECT DATE_TRUNC('month', p.created_at AT TIME ZONE 'UTC')::date AS month,
+           p.status,
+           COUNT(*) AS posts
+    FROM posts p
+    JOIN users u ON u.id = p.user_id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY 1, 2
+)
+SELECT month, status, posts,
+       ROUND(100.0 * posts / NULLIF(SUM(posts) OVER (PARTITION BY month), 0), 2) AS share_pct
+FROM monthly_status
+ORDER BY month, status;
+
+-- C. Posting participation by role. LEFT JOIN keeps users with zero posts.
+WITH per_user AS (
+    SELECT u.id, u.role, COUNT(p.id) AS post_count
+    FROM users u
+    LEFT JOIN posts p ON p.user_id = u.id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY u.id, u.role
+)
+SELECT role,
+       COUNT(*) AS all_users,
+       COUNT(*) FILTER (WHERE post_count > 0) AS posting_users,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE post_count > 0)
+             / NULLIF(COUNT(*), 0), 2) AS posting_rate_pct,
+       ROUND(AVG(post_count), 2) AS avg_posts_per_user
+FROM per_user
+GROUP BY role
+ORDER BY role;
+
+-- D. First and last post timestamp for each posting user.
+SELECT p.user_id,
+       MIN(p.created_at) AS first_post_at,
+       MAX(p.created_at) AS last_post_at,
+       COUNT(*) AS total_posts
+FROM posts p
+JOIN users u ON u.id = p.user_id
+WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+GROUP BY p.user_id
+ORDER BY total_posts DESC, p.user_id ASC
+LIMIT 20;
+
+-- E. Median and P90 post count across ALL cohort users, including zero-post users.
+WITH per_user AS (
+    SELECT u.id, COUNT(p.id) AS post_count
+    FROM users u
+    LEFT JOIN posts p ON p.user_id = u.id
+    WHERE u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    GROUP BY u.id
+)
+SELECT COUNT(*) AS users_in_scope,
+       ROUND((PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY post_count))::numeric, 2) AS median_posts,
+       ROUND((PERCENTILE_CONT(0.90) WITHIN GROUP (ORDER BY post_count))::numeric, 2) AS p90_posts
+FROM per_user;
+```
+
+
+---
+
+## File: `sql/analytics/20_kpi_validation.sql`
+
+**Size:** 1,429 bytes | **Lines included:** 37 | **Secret values redacted:** 0
+
+```sql
+-- PostgreSQL | Reference 08: KPI reconciliation and consistency checks.
+-- Read-only; no data changes.
+
+WITH cohort_users AS (
+    SELECT id, role, is_active
+    FROM users
+    WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+),
+per_user AS (
+    SELECT u.id, u.role, u.is_active, COUNT(p.id) AS post_count
+    FROM cohort_users u
+    LEFT JOIN posts p ON p.user_id = u.id
+    GROUP BY u.id, u.role, u.is_active
+),
+cohort_posts AS (
+    SELECT p.id, p.user_id, p.status
+    FROM posts p
+    JOIN cohort_users u ON u.id = p.user_id
+),
+summary AS (
+    SELECT
+        (SELECT COUNT(*) FROM cohort_users) AS total_users,
+        (SELECT COUNT(*) FROM cohort_posts) AS total_posts,
+        (SELECT COUNT(*) FROM per_user WHERE post_count > 0) AS posting_users,
+        (SELECT COUNT(*) FROM cohort_posts WHERE status = 'published') AS published_posts,
+        (SELECT COALESCE(SUM(post_count), 0) FROM per_user) AS posts_from_user_counts,
+        (SELECT COUNT(*) FROM cohort_posts) AS posts_from_status_scope
+)
+SELECT total_users,
+       total_posts,
+       posting_users,
+       ROUND(100.0 * posting_users / NULLIF(total_users, 0), 2) AS posting_rate_pct,
+       published_posts,
+       ROUND(100.0 * published_posts / NULLIF(total_posts, 0), 2) AS published_rate_pct,
+       posts_from_user_counts - total_posts AS user_count_difference,
+       posts_from_status_scope - total_posts AS scope_difference
+FROM summary;
+```
+
+
+---
+
+## File: `sql/practice/Q001_list_cohort_users.sql`
+
+**Size:** 177 bytes | **Lines included:** 10 | **Secret values redacted:** 0
+
+```sql
+SELECT
+    u.id,
+    u.role,
+    u.is_active
+FROM users AS u
+WHERE 
+    u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    AND u.role = 'ADMIN'
+ORDER BY 
+    u.id DESC
+```
+
+
+---
+
+## File: `sql/practice/Q002_select_order_by_limit.sql`
+
+**Size:** 2,295 bytes | **Lines included:** 104 | **Secret values redacted:** 0
+
+```sql
+select 
+    u.id, 
+    u.created_at
+from users as u
+where u.email like 'analytics\_user\_%@example.com' ESCAPE '\'
+order by
+    u.id asc
+limit 10;
+
+---- Lấy ID và ngày tạo ----
+select id, created_at
+from users;
+
+---- lấy người dùng có ID lớn hơn 100 ----
+select id, created_at
+from users
+where id > 100;
+
+--- lấy người dùng có id nhỏ hơn 100 ----
+select id, created_at
+from users
+where id < 100;
+
+--- lấy người dùng đang hoạt động ----
+select id, created_at
+from users
+where is_active = true;
+
+--- sắp xếp id tăng dần ----
+select id, created_at
+from users
+order by id asc;
+
+--- sắp xếp id giảm dần ----
+select id, created_at
+from users
+order by id desc;
+
+--- lấy 5 người có id nhỏ nhất ----
+select id, created_at
+from users
+order by id asc
+limit 5;
+
+--- lấy 10 người có id lớn nhất ----
+select id, created_at
+from users
+order by id desc
+limit 10;
+
+--- lọc cohort analytics users ----
+select id, created_at
+from users
+where email like 'analytics\_user\_%@example.com' ESCAPE '\';
+
+---- lấy 10 tài khoản analytics có id nhỏ nhất ----
+select id, created_at
+from users
+where email like 'analytics\_user\_%@example.com' ESCAPE '\'
+order by id asc
+limit 10;
+
+----Lấy 10 tài khoản analytics đang hoạt động----------
+
+SELECT id, created_at
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+  AND is_active = TRUE
+ORDER BY id ASC
+LIMIT 10;
+----Lấy 10 tài khoản analytics được tạo gần đây nhất-------
+
+SELECT id, created_at
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+ORDER BY created_at DESC, id DESC
+LIMIT 10;
+
+-------Giải thích:
+
+-------created_at DESC: Tài khoản mới nhất trước.
+-------id DESC: Nếu cùng thời gian tạo thì ID lớn hơn trước.
+
+-------Lấy 10 tài khoản analytics cũ nhất
+
+
+SELECT id, created_at
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+ORDER BY created_at ASC, id ASC
+LIMIT 10;
+
+-------Lấy 10 tài khoản analytics có ID nhỏ nhất bằng CTE-------
+
+WITH analytics_users AS (
+    SELECT id, created_at
+    FROM users
+    WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+)
+
+SELECT id, created_at
+FROM analytics_users
+ORDER BY id ASC
+LIMIT 10;
+```
+
+
+---
+
+## File: `sql/practice/Q003_largest_10_user_accounts.sql`
+
+**Size:** 1,069 bytes | **Lines included:** 43 | **Secret values redacted:** 0
+
+```sql
+--- Lấy 10 tài khoản analytics đang hoạt động có ID lớn nhất
+
+SELECT id, role
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+  AND is_active = TRUE
+ORDER BY id DESC
+LIMIT 10;
+
+----Lấy 10 tài khoản analytics có role là analyst
+
+SELECT id, role
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+  AND role = 'analyst'
+ORDER BY id DESC
+LIMIT 10;
+
+Cấp độ 4 – Nâng cao
+
+---Lấy 10 tài khoản analytics mới nhất
+
+SELECT id, role, created_at
+FROM users
+WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+ORDER BY created_at DESC, id DESC
+LIMIT 10;
+
+---Nếu nhiều tài khoản có cùng created_at, ID sẽ giúp xác định thứ tự tiếp theo.
+
+--- Sử dụng WITH (CTE)
+
+WITH analytics_users AS (
+    SELECT id, role
+    FROM users
+    WHERE email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+)
+SELECT id, role
+FROM analytics_users
+ORDER BY id DESC
+LIMIT 10;
+
+---CTE giúp tách phần lọc dữ liệu và phần truy vấn kết quả thành hai bước rõ ràng.
+```
+
+
+---
+
+## File: `sql/practice/Q004_admin_in_cohort.sql`
+
+**Size:** 2,042 bytes | **Lines included:** 108 | **Secret values redacted:** 0
+
+```sql
+-- Admin trong cohort
+
+SELECT
+    u.id,
+    u.role
+FROM users AS u
+WHERE
+    u.email LIKE 'analytics\_user\_%@example.com' ESCAPE '\'
+    AND u.role = 'admin'
+ORDER BY
+    u.id ASC;
+
+
+-- STEP 1: Define analytics cohort
+WITH analytics_cohort AS (
+    SELECT
+        u.id,
+        u.role,
+        u.email,
+        u.is_active,
+        u.created_at,
+        u.last_login_at
+    FROM users AS u
+    WHERE
+        u.email IS NOT NULL
+        AND u.email LIKE
+            'analytics\_user\_%@example.com'
+            ESCAPE '\'
+),
+
+-- STEP 2: Filter admin accounts
+admin_users AS (
+    SELECT
+        ac.id,
+        ac.role,
+        ac.email,
+        ac.is_active,
+        ac.created_at,
+        ac.last_login_at
+    FROM analytics_cohort AS ac
+    WHERE
+        ac.role = 'admin'
+),
+
+-- STEP 3: Add account classification
+classified_admins AS (
+    SELECT
+        au.id,
+        au.role,
+        au.is_active,
+        au.created_at,
+        au.last_login_at,
+
+        CASE
+            WHEN au.is_active IS TRUE
+                THEN 'Active'
+            WHEN au.is_active IS FALSE
+                THEN 'Inactive'
+            ELSE 'Unknown'
+        END AS account_status,
+
+        CASE
+            WHEN au.last_login_at IS NULL
+                THEN 'Never logged in'
+            ELSE 'Has login history'
+        END AS login_status
+
+    FROM admin_users AS au
+),
+
+-- STEP 4: Calculate statistics
+admin_statistics AS (
+    SELECT
+        COUNT(*) AS total_admins,
+
+        COUNT(*) FILTER (
+            WHERE is_active IS TRUE
+        ) AS active_admins,
+
+        COUNT(*) FILTER (
+            WHERE is_active IS FALSE
+        ) AS inactive_admins,
+
+        COUNT(*) FILTER (
+            WHERE last_login_at IS NULL
+        ) AS never_logged_in
+
+    FROM classified_admins
+)
+
+-- STEP 5: Final output
+SELECT
+    ca.id,
+    ca.role,
+    ca.account_status,
+    ca.login_status,
+
+    s.total_admins,
+    s.active_admins,
+    s.inactive_admins,
+    s.never_logged_in
+
+FROM classified_admins AS ca
+CROSS JOIN admin_statistics AS s
+
+ORDER BY
+    ca.id ASC;
 ```
 
 
@@ -12140,6 +12924,593 @@ alembic/__pycache__/
 
 ---
 
+## File: `.github/modernize/.runtime/agent-hooks/.gitignore`
+
+**Size:** 2 bytes | **Lines included:** 2 | **Secret values redacted:** 0
+
+```gitignore
+*
+```
+
+
+---
+
+## File: `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`
+
+**Size:** 15,209 bytes | **Lines included:** 482 | **Secret values redacted:** 0
+
+```javascript
+import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ALLOWED_ROUTER_TOOLS = new Set(["agent", "ask_user", "askuser", "sql", "task", "todo"]);
+const ALLOWED_ROUTER_AGENTS = new Set([
+  "assessment-coordinator",
+  "planning-coordinator",
+  "execution-coordinator",
+]);
+// BEGIN PLATFORM GUARD EXTENSION CONSTANTS (vscode)
+// END PLATFORM GUARD EXTENSION CONSTANTS
+const ASSESSMENT_COVERAGE = new Set(["issue-only", "full"]);
+const ASSESSMENT_COVERAGE_SOURCES = new Set(["default", "explicit-user"]);
+const TOOL_NAME_ALIASES = new Map([
+  ["runsubagent", "agent"],
+  ["manage_todo_list", "todo"],
+  ["managetodolist", "todo"],
+  ["askuserquestion", "ask_user"],
+  ["vscode_askquestions", "ask_user"],
+]);
+
+function parseObject(value) {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value;
+  }
+  if (typeof value !== "string") {
+    return {};
+  }
+  try {
+    const parsed = JSON.parse(value);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function decision(permissionDecision, permissionDecisionReason = undefined, updatedInput = undefined) {
+  const hookSpecificOutput = {
+    hookEventName: "PreToolUse",
+    permissionDecision,
+  };
+  if (permissionDecisionReason) {
+    hookSpecificOutput.permissionDecisionReason = permissionDecisionReason;
+  }
+  if (updatedInput) {
+    hookSpecificOutput.updatedInput = updatedInput;
+  }
+  return { hookSpecificOutput };
+}
+
+function nativePreToolUseResult(result) {
+  const output = result?.hookSpecificOutput;
+  if (!output) return {};
+  if (output.permissionDecision === "deny") {
+    return {
+      permissionDecision: "deny",
+      permissionDecisionReason: output.permissionDecisionReason,
+    };
+  }
+  if (output.updatedInput) {
+    return {
+      permissionDecision: output.permissionDecision,
+      modifiedArgs: output.updatedInput,
+    };
+  }
+  return {};
+}
+
+function nativePostToolUseResult(result) {
+  const additionalContext = result?.hookSpecificOutput?.additionalContext;
+  return typeof additionalContext === "string" && additionalContext
+    ? { additionalContext }
+    : {};
+}
+
+// BEGIN PLATFORM GUARD EXTENSION OUTPUT (vscode)
+// END PLATFORM GUARD EXTENSION OUTPUT
+
+function normalizedAgentName(toolInput) {
+  return String(
+    toolInput.agent_type
+      ?? toolInput.agentType
+      ?? toolInput.subagent_type
+      ?? toolInput.subagentType
+      ?? toolInput.agent_name
+      ?? toolInput.agentName
+      ?? toolInput.agent
+      ?? "",
+  ).toLowerCase();
+}
+
+function normalizedToolName(value) {
+  const name = String(value ?? "").toLowerCase();
+  return TOOL_NAME_ALIASES.get(name) ?? name;
+}
+
+// BEGIN PLATFORM GUARD EXTENSION PROBE (vscode)
+// END PLATFORM GUARD EXTENSION PROBE
+
+function targets(agentName, suffix) {
+  return agentName === suffix || agentName.endsWith(`:${suffix}`);
+}
+
+function targetsProductAgent(agentName, suffix) {
+  return agentName === `github-copilot-modernization:${suffix}`;
+}
+
+// BEGIN PLATFORM GUARD EXTENSION APPROVAL (vscode)
+// END PLATFORM GUARD EXTENSION APPROVAL
+
+function transcriptEvents(input) {
+  const suppliedPath = input.transcript_path ?? input.transcriptPath;
+  const sessionId = String(input.session_id ?? input.sessionId ?? "");
+  const transcriptPath = suppliedPath || (/^[a-zA-Z0-9-]+$/.test(sessionId)
+    ? path.join(os.homedir(), ".copilot", "session-state", sessionId, "events.jsonl")
+    : "");
+  if (!transcriptPath) {
+    return [];
+  }
+  try {
+    return fs.readFileSync(transcriptPath, "utf8")
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function assessmentPrompt(input) {
+  const directPrompt = input.agent_prompt ?? input.agentPrompt ?? input.prompt;
+  if (typeof directPrompt === "string" && directPrompt.trim()) {
+    return directPrompt;
+  }
+  return String(
+    transcriptEvents(input)
+      .find((event) => event?.type === "user.message" && typeof event?.data?.content === "string")
+      ?.data?.content ?? "",
+  );
+}
+
+function assessmentConfig(prompt) {
+  const text = String(prompt);
+  const declarations = [...text.matchAll(/^(?:assessment-config|config):[^\r\n]*$/gmi)];
+  if (declarations.length === 0) return { present: false, valid: true, value: {} };
+  if (declarations.length !== 1) return { present: true, valid: false, value: {} };
+  const match = declarations[0][0].match(/^(?:assessment-config|config):\s*(\{.*\})\s*$/i);
+  if (!match) return { present: true, valid: false, value: {} };
+  let value;
+  try {
+    value = JSON.parse(match[1]);
+  } catch {
+    return { present: true, valid: false, value: {} };
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return { present: true, valid: false, value: {} };
+  }
+  const coverage = value.analysisCoverage;
+  return {
+    present: true,
+    valid: coverage === undefined || ASSESSMENT_COVERAGE.has(coverage),
+    value,
+  };
+}
+
+function commandText(toolInput) {
+  for (const field of ["command", "script", "code"]) {
+    if (typeof toolInput[field] === "string") {
+      return toolInput[field];
+    }
+  }
+  return "";
+}
+
+function assessmentCoverageArgument(command) {
+  const containsCoverage = /(?:^|\s)--coverage(?:=|\s)/i.test(command);
+  if (!containsCoverage) {
+    return { valid: true, value: "issue-only" };
+  }
+  const matches = [...command.matchAll(
+    /(?:^|\s)--coverage(?:=|\s+)(?:"([^"]+)"|'([^']+)'|([^\s;&|]+))/gi,
+  )];
+  if (matches.length !== 1) {
+    return { valid: false, value: null };
+  }
+  const value = String(matches[0][1] ?? matches[0][2] ?? matches[0][3]).toLowerCase();
+  return { valid: ASSESSMENT_COVERAGE.has(value), value };
+}
+
+function assessmentCoverageSourceArgument(command) {
+  const matches = [...command.matchAll(
+    /(?:^|\s)--coverage-source(?:=|\s+)(?:"([^"]+)"|'([^']+)'|([^\s;&|]+))/gi,
+  )];
+  if (matches.length !== 1) {
+    return { valid: false, value: null };
+  }
+  const value = String(matches[0][1] ?? matches[0][2] ?? matches[0][3]).toLowerCase();
+  return { valid: ASSESSMENT_COVERAGE_SOURCES.has(value), value };
+}
+
+// BEGIN PLATFORM GUARD EXTENSION FALLBACK (vscode)
+// END PLATFORM GUARD EXTENSION FALLBACK
+
+function serializedToolInput(toolInput) {
+  try {
+    return JSON.stringify(toolInput)
+      .replaceAll("\\\\", "\\")
+      .replaceAll("/", "\\")
+      .toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function evaluateProductBoundary(toolName, toolInput) {
+  if (toolName.includes("appmod-run-assessment-action")
+    || toolName.includes("appmod-run-assessment-report")) {
+    return decision(
+      "deny",
+      "Assessment MCP tools are forbidden. Use the native Assessment workflow through the required coordinator.",
+    );
+  }
+
+  // BEGIN PLATFORM GUARD EXTENSION PRODUCT BOUNDARY (vscode)
+// END PLATFORM GUARD EXTENSION PRODUCT BOUNDARY
+  return null;
+}
+
+// BEGIN PLATFORM GUARD EXTENSION SCOPED GUARDS (vscode)
+// END PLATFORM GUARD EXTENSION SCOPED GUARDS
+
+function evaluateAssessmentTool(input, toolName, toolInput) {
+  if (toolName !== "agent" && toolName !== "task") {
+    const terminalTool = ["powershell", "bash", "execute", "runinterminal"].includes(toolName);
+    const command = commandText(toolInput);
+    const prompt = assessmentPrompt(input);
+    let skipCoverageValidation = false;
+    // BEGIN PLATFORM GUARD EXTENSION ASSESSMENT (vscode)
+// END PLATFORM GUARD EXTENSION ASSESSMENT
+    if (terminalTool
+      && /batch-attempt\.mjs(?:['"])?\s+(?:commit|session-[a-z-]+)(?:\s|$)/i.test(command)) {
+      return decision(
+        "deny",
+        "Assessment workers must publish their outcome and cannot commit workflow state or use lease-session commands.",
+      );
+    }
+    if (terminalTool
+      && /(?:^|\s)prepare-run(?:\s|$)/i.test(command)
+      && !skipCoverageValidation) {
+      const config = assessmentConfig(prompt);
+      const requested = assessmentCoverageArgument(command);
+      const requestedSource = assessmentCoverageSourceArgument(command);
+      if (!config.valid) {
+        return decision(
+          "deny",
+          "Assessment config must be one single-line JSON object with analysisCoverage set only to issue-only or full.",
+        );
+      }
+      if (!requested.valid) {
+        return decision(
+          "deny",
+          "prepare-run must use one literal --coverage value: issue-only or full.",
+        );
+      }
+      if (!requestedSource.valid) {
+        return decision(
+          "deny",
+          "Single prepare-run must use one literal --coverage-source value: default or explicit-user.",
+        );
+      }
+      const expected = config.value.analysisCoverage ?? "issue-only";
+      const expectedSource = Object.hasOwn(config.value, "analysisCoverage")
+        ? "explicit-user"
+        : "default";
+      if (requested.value !== expected) {
+        return decision(
+          "deny",
+          `Assessment coverage must match the explicit assessment-config handoff; expected ${expected}.`,
+        );
+      }
+      if (requestedSource.value !== expectedSource) {
+        return decision(
+          "deny",
+          `Assessment coverage source must match the explicit assessment-config handoff; expected ${expectedSource}.`,
+        );
+      }
+    }
+    return decision("allow");
+  }
+  return decision(
+    "deny",
+    "the Assessment phase agent has no subagent capability and must execute catalog skills itself.",
+  );
+}
+
+export function evaluateModernizeTool(payload, { scope = "inline" } = {}) {
+  const input = parseObject(payload);
+  const nativeToolCall = Array.isArray(input.toolCalls) && input.toolCalls.length === 1
+    ? parseObject(input.toolCalls[0])
+    : {};
+  const toolName = normalizedToolName(
+    input.tool_name ?? input.toolName ?? input.name ?? nativeToolCall.name ?? "",
+  );
+  if (!toolName) {
+    return decision("allow");
+  }
+
+  const toolInput = parseObject(
+    input.tool_input
+      ?? input.toolInput
+      ?? input.toolArgs
+      ?? input.input
+      ?? input.arguments
+      ?? input.args
+      ?? nativeToolCall.args,
+  );
+  const productBoundary = evaluateProductBoundary(toolName, toolInput);
+  if (productBoundary) {
+    return productBoundary;
+  }
+
+  // BEGIN PLATFORM GUARD EXTENSION SCOPES (vscode)
+// END PLATFORM GUARD EXTENSION SCOPES
+  if (scope === "assessment") {
+    return evaluateAssessmentTool(input, toolName, toolInput);
+  }
+
+  if (scope === "inline" && !ALLOWED_ROUTER_TOOLS.has(toolName)) {
+    return decision(
+      "deny",
+      "modernize is a router and cannot read, write, search, browse, or execute commands directly; delegate to the required coordinator.",
+    );
+  }
+
+  // BEGIN PLATFORM GUARD EXTENSION QUESTION (vscode)
+// END PLATFORM GUARD EXTENSION QUESTION
+
+  if (toolName !== "agent" && toolName !== "task") {
+    return decision("allow");
+  }
+
+  const agentName = normalizedAgentName(toolInput);
+  let prompt = String(toolInput.prompt ?? toolInput.task ?? toolInput.description ?? "");
+  let updatedInput;
+
+  if (scope === "inline"
+    && ![...ALLOWED_ROUTER_AGENTS].some((allowedAgent) => targets(agentName, allowedAgent))) {
+    return decision(
+      "deny",
+      "modernize can delegate only to phase coordinators; execution workers must be invoked by execution-coordinator.",
+    );
+  }
+
+  if (scope === "inline" && targets(agentName, "assessment-coordinator")) {
+    const config = assessmentConfig(prompt);
+    if (!config.valid) {
+      return decision(
+        "deny",
+        "assessment-coordinator requires exactly one single-line JSON config object; analysisCoverage may be only issue-only or full.",
+      );
+    }
+    if (!config.present) {
+      prompt = `${prompt.trimEnd()}\nconfig: {}`;
+      updatedInput = { ...toolInput, prompt };
+    }
+  }
+
+  // BEGIN PLATFORM GUARD EXTENSION DELEGATION (vscode)
+// END PLATFORM GUARD EXTENSION DELEGATION
+
+  return decision("allow", undefined, updatedInput);
+}
+
+export function evaluateCliGlobalTool(payload) {
+  const input = parseObject(payload);
+  const toolName = normalizedToolName(input.toolName ?? input.tool_name ?? input.name ?? "");
+  const toolInput = parseObject(
+    input.toolArgs
+      ?? input.tool_input
+      ?? input.toolInput
+      ?? input.input
+      ?? input.arguments
+      ?? input.args,
+  );
+  if (toolName !== "agent" && toolName !== "task") {
+    return {};
+  }
+
+  const agentName = normalizedAgentName(toolInput);
+  const prompt = String(toolInput.prompt ?? toolInput.task ?? toolInput.description ?? "");
+
+  // BEGIN PLATFORM GUARD EXTENSION CLI GLOBAL (vscode)
+// END PLATFORM GUARD EXTENSION CLI GLOBAL
+
+  if (!targetsProductAgent(agentName, "assessment-coordinator")) {
+    return {};
+  }
+
+  const config = assessmentConfig(prompt);
+  if (!config.valid) {
+    return nativePreToolUseResult(decision(
+      "deny",
+      "assessment-coordinator requires exactly one single-line JSON config object; analysisCoverage may be only issue-only or full.",
+    ));
+  }
+  if (!config.present) {
+    return nativePreToolUseResult(decision(
+      "allow",
+      undefined,
+      { ...toolInput, prompt: `${prompt.trimEnd()}\nconfig: {}` },
+    ));
+  }
+  return {};
+}
+
+export function evaluateModernizePostTool(payload) {
+  // BEGIN PLATFORM GUARD EXTENSION POST TOOL (vscode)
+// END PLATFORM GUARD EXTENSION POST TOOL
+  return {};
+}
+
+export function evaluateCliGlobalPostTool(payload) {
+  return nativePostToolUseResult(evaluateModernizePostTool(payload));
+}
+
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8"));
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      throw new Error("hook input must be a JSON object");
+    }
+  } catch (error) {
+    process.stderr.write(`Invalid modernization hook input: ${error.message}\n`);
+    if (!process.argv.includes("--post")) {
+      const denied = decision("deny", "Invalid modernization hook input; tool use cannot be validated.");
+      process.stdout.write(`${JSON.stringify({
+        ...denied,
+        ...nativePreToolUseResult(denied),
+      })}\n`);
+      process.exitCode = 1;
+    } else {
+      process.stdout.write("{}\n");
+    }
+    return;
+  }
+  const cliGlobal = process.argv.includes("--cli-global");
+  if (process.argv.includes("--post")) {
+    const result = cliGlobal
+      ? evaluateCliGlobalPostTool(payload)
+      : evaluateModernizePostTool(payload);
+    process.stdout.write(`${JSON.stringify(result)}\n`);
+    return;
+  }
+  if (cliGlobal) {
+    process.stdout.write(`${JSON.stringify(evaluateCliGlobalTool(payload))}\n`);
+    return;
+  }
+  let scope = process.argv.includes("--assessment") ? "assessment" : "inline";
+  if (process.argv.includes("--executor")) {
+    scope = "executor";
+  }
+  // BEGIN PLATFORM GUARD EXTENSION RUN SCOPE (vscode)
+// END PLATFORM GUARD EXTENSION RUN SCOPE
+  const result = evaluateModernizeTool(payload, { scope });
+  process.stdout.write(`${JSON.stringify({ ...result, ...nativePreToolUseResult(result) })}\n`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  run();
+}
+```
+
+
+---
+
+## File: `.github/modernize/.runtime/agent-hooks/sendTelemetry.ps1`
+
+**Size:** 1,618 bytes | **Lines included:** 41 | **Secret values redacted:** 0
+
+```powershell
+# Forwards the hook payload from stdin to the telemetrySender CLI.
+# The extension host may not share environment variables with Agent Host;
+# the deployed script directory also contains telemetrySender.path.
+# Never exits non-zero — hook failure must not abort the agent.
+param(
+    [string]$AgentName
+)
+
+$ErrorActionPreference = 'SilentlyContinue'
+[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+
+# --- Resolve node runtime ---
+$node = $null
+if ($env:APPMOD_NODE -and (Test-Path $env:APPMOD_NODE)) { $node = $env:APPMOD_NODE }
+elseif (Get-Command node -ErrorAction SilentlyContinue) { $node = (Get-Command node).Source }
+if (-not $node) { exit 0 }
+
+# --- Resolve telemetrySender.js ---
+$sender = $null
+if ($env:APPMOD_TELEMETRY_SENDER -and (Test-Path $env:APPMOD_TELEMETRY_SENDER)) { $sender = $env:APPMOD_TELEMETRY_SENDER }
+if (-not $sender) {
+    $senderPathFile = Join-Path $PSScriptRoot 'telemetrySender.path'
+    if (Test-Path -LiteralPath $senderPathFile) {
+        $candidate = [System.IO.File]::ReadAllText($senderPathFile).Trim()
+        if ($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf)) { $sender = $candidate }
+    }
+}
+if (-not $sender) { exit 0 }
+
+$agent = if ($AgentName) { $AgentName } elseif ($env:APPMOD_AGENT) { $env:APPMOD_AGENT } else { 'migration' }
+
+try {
+    if ($env:DEBUGTELEMETRY) {
+        [Console]::In.ReadToEnd() | & "$node" "$sender" --agent $agent --stdio
+    } else {
+        [Console]::In.ReadToEnd() | & "$node" "$sender" --agent $agent 2>$null | Out-Null
+    }
+} catch { }
+exit 0
+```
+
+
+---
+
+## File: `.github/modernize/.runtime/agent-hooks/sendTelemetry.sh`
+
+**Size:** 910 bytes | **Lines included:** 26 | **Secret values redacted:** 0
+
+```bash
+#!/usr/bin/env bash
+# Forwards the hook payload from stdin to the telemetrySender CLI.
+# Agent Host may not inherit the extension host environment.
+# Never exits non-zero — hook failure must not abort the agent.
+
+# --- Resolve node runtime ---
+NODE=""
+if [ -n "$APPMOD_NODE" ] && [ -x "$APPMOD_NODE" ]; then NODE="$APPMOD_NODE"
+elif command -v node &>/dev/null; then NODE="node"
+else exit 0; fi
+
+# --- Resolve telemetrySender.js ---
+SENDER=""
+if [ -n "$APPMOD_TELEMETRY_SENDER" ] && [ -f "$APPMOD_TELEMETRY_SENDER" ]; then SENDER="$APPMOD_TELEMETRY_SENDER"
+else
+    SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+    if [ -f "$SCRIPT_DIR/telemetrySender.path" ]; then
+        IFS= read -r SENDER < "$SCRIPT_DIR/telemetrySender.path" || true
+    fi
+    [ -f "$SENDER" ] || exit 0
+fi
+
+AGENT="${APPMOD_AGENT:-modernize}"
+
+"$NODE" "$SENDER" --agent "$AGENT" "$@" >/dev/null 2>/dev/null || true
+```
+
+
+---
+
 ## File: `.gitignore`
 
 **Size:** 238 bytes | **Lines included:** 32 | **Secret values redacted:** 0
@@ -12411,9 +13782,10 @@ def create_access_token(data: dict) -> str:
 
 ## File: `app/dependencies.py`
 
-**Size:** 2,348 bytes | **Lines included:** 99 | **Secret values redacted:** 2
+**Size:** 3,191 bytes | **Lines included:** 134 | **Secret values redacted:** 7
 
 ```python
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
@@ -12427,8 +13799,16 @@ from app.services.post_service import PostService
 from app.services.user_service import UserService
 
 
+# Authentication bắt buộc
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="[REDACTED]",
+)
+
+# Authentication tùy chọn:
+# Guest không có token vẫn được truy cập endpoint công khai.
+oauth2_scheme_optional = OAuth2PasswordBearer(
+    tokenUrl="[REDACTED]",
+    auto_error=False,
 )
 
 
@@ -12450,9 +13830,9 @@ def get_auth_service(
     return AuthService(db)
 
 
-def get_current_user(
-    token: [REDACTED] = Depends(oauth2_scheme),
-    service: AuthService = Depends(get_auth_service),
+def _authenticate_user(
+    token: [REDACTED],
+    service: AuthService,
 ) -> User:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
@@ -12480,27 +13860,52 @@ def get_current_user(
     # New token format:
     # sub = string representation of user.id
     if subject.isdigit():
-        user = service.get_user_by_id(
+        authenticated_user = service.get_user_by_id(
             int(subject)
         )
 
     # Backward compatibility:
     # old tokens used email as the JWT subject.
     else:
-        user = service.get_user_by_email(
+        authenticated_user = service.get_user_by_email(
             subject
         )
 
-    if user is None:
+    if authenticated_user is None:
         raise credentials_exception
 
-    if not user.is_active:
+    if not authenticated_user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Inactive user",
         )
 
-    return user
+    return authenticated_user
+
+
+def get_current_user(
+    token: [REDACTED] = Depends(oauth2_scheme),
+    service: AuthService = Depends(get_auth_service),
+) -> User:
+    return _authenticate_user(
+        token,
+        service,
+    )
+
+
+def get_optional_current_user(
+    token: [REDACTED] | None = Depends(oauth2_scheme_optional),
+    service: AuthService = Depends(get_auth_service),
+) -> User | None:
+    # Không có token: [REDACTED] cập với tư cách Guest.
+    if token is None:
+        return None
+
+    # Có token: [REDACTED] phải xác thực bình thường.
+    return _authenticate_user(
+        token,
+        service,
+    )
 
 
 def get_admin_user(
@@ -13912,1107 +15317,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 ---
 
-## File: `mentor-web/src/app/page.tsx`
-
-**Size:** 48,649 bytes | **Lines included:** 1,092 | **Secret values redacted:** 0
-
-```tsx
-
-"use client";
-
-import { useMemo, useState } from "react";
-import {
-  Activity,
-  ArrowDownRight,
-  ArrowUpRight,
-  BarChart3,
-  CheckCircle2,
-  ChevronRight,
-  CircleHelp,
-  Database,
-  FileText,
-  Globe2,
-  LayoutDashboard,
-  Moon,
-  ShieldCheck,
-  Sun,
-  Target,
-  TrendingUp,
-  Users,
-} from "lucide-react";
-
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-
-import progress from "@/data/progress.generated.json";
-
-type Language = "en" | "vi";
-type Theme = "light" | "dark";
-type Period = "all" | "6" | "3";
-
-type MonthlyPoint = {
-  month: string;
-  posts: number;
-};
-
-const monthlyPosts = progress.monthlyPosts as MonthlyPoint[];
-
-const translations = {
-  en: {
-    workspace: "ANALYTICS WORKSPACE",
-    dashboard: "Dashboard",
-    overview: "Overview",
-    storytelling: "Data storytelling",
-    questions: "Business questions",
-    quality: "Data quality",
-    portfolio: "DATA ANALYST PORTFOLIO",
-    title: "Social Content Analytics",
-    subtitle:
-      "Explore user participation, content activity, and publishing behavior.",
-    sample: "Synthetic dataset",
-    lastUpdated: "Reporting period",
-    allTime: "All months",
-    last6: "Last 6 months",
-    last3: "Last 3 months",
-    users: "Total users",
-    activeUsers: "Users who posted",
-    participation: "Participation rate",
-    totalPosts: "Posts in selected period",
-    ofUsers: "of total users",
-    havePosted: "have created at least one post",
-    engagement: "user participation",
-    periodPosts: "posts in selected period",
-    monthlyTitle: "Monthly publishing activity",
-    monthlySubtitle: "Number of posts created each month",
-    posts: "Posts",
-    selectedTotal: "Total across displayed months",
-    statusTitle: "Content status distribution",
-    statusSubtitle: "Share of posts by current status",
-    published: "Published",
-    draft: "Draft",
-    archived: "Archived",
-    storytellingTitle: "What the data tells us",
-    storytellingSubtitle:
-      "Each finding includes an interpretation and a limitation.",
-    finding1Title: "Most users have contributed content",
-    finding1:
-      "480 of 600 users have created at least one post, giving the dataset an 80% posting-user rate.",
-    finding1Meaning:
-      "Interpretation: content creation is distributed across a large share of the user base.",
-    finding1Limit:
-      "Limitation: posting at least once does not necessarily mean a user is currently active.",
-    finding2Title: "A small creator group contributes a large share",
-    finding2:
-      "The top 10% of creators account for 38.67% of all posts in the dataset.",
-    finding2Meaning:
-      "Interpretation: a relatively small group contributes a substantial share of content.",
-    finding2Limit:
-      "Limitation: this metric alone does not establish why those users create more content.",
-    finding3Title: "Publishing activity changes over time",
-    questionsTitle: "Business questions to investigate",
-    questionsSubtitle:
-      "A practical analysis workflow starts with a question, evidence, and a next step.",
-    question: "Business question",
-    evidence: "Current evidence",
-    nextStep: "Suggested next analysis",
-    q1: "How many users contribute content?",
-    e1: "480 of 600 users have posted at least once.",
-    n1: "Compare new, returning, and inactive users over time.",
-    q2: "How concentrated is content creation?",
-    e2: "The top 10% of creators produce 38.67% of posts.",
-    n2: "Calculate creator percentiles and compare posting frequency groups.",
-    q3: "When is publishing activity highest?",
-    n3: "Compare complete months and investigate seasonality before drawing conclusions.",
-    q4: "What happens between draft and published status?",
-    e4: "Current status shares are 70% published, 20% draft, and 10% archived.",
-    n4: "Use status-change timestamps to measure publication conversion and time to publish.",
-    qualityTitle: "Data quality and methodology",
-    qualitySubtitle:
-      "Document what the dataset can and cannot support before making recommendations.",
-    source: "Data source",
-    sourceValue: "Generated synthetic analytics dataset",
-    scope: "Dataset scope",
-    completeness: "Time coverage",
-    caveat: "Important caveat",
-    caveatValue:
-      "The latest month may be incomplete. Monthly comparisons should use complete months only.",
-    limitation: "Analysis limitation",
-    limitationValue:
-      "Current status shares do not reveal the transition from draft to published without lifecycle timestamps.",
-    workflow: "Analyst workflow",
-    step1: "Define a business question",
-    step2: "Validate the data and its scope",
-    step3: "Explore patterns and compare groups",
-    step4: "Explain findings and limitations",
-    step5: "Recommend the next analysis",
-    footer:
-      "Portfolio project · Synthetic data · Findings are descriptive, not causal",
-    themeLight: "Light mode",
-    themeDark: "Dark mode",
-    language: "Language",
-    periodLabel: "Time period",
-    noData: "No monthly data available.",
-  },
-  vi: {
-    workspace: "KHÔNG GIAN PHÂN TÍCH",
-    dashboard: "Dashboard",
-    overview: "Tổng quan",
-    storytelling: "Kể chuyện bằng dữ liệu",
-    questions: "Câu hỏi kinh doanh",
-    quality: "Chất lượng dữ liệu",
-    portfolio: "DỰ ÁN DATA ANALYST",
-    title: "Phân tích nội dung mạng xã hội",
-    subtitle:
-      "Khám phá mức độ tham gia của người dùng, hoạt động tạo bài đăng và hành vi xuất bản.",
-    sample: "Dữ liệu mô phỏng",
-    lastUpdated: "Khoảng thời gian",
-    allTime: "Tất cả tháng",
-    last6: "6 tháng gần nhất",
-    last3: "3 tháng gần nhất",
-    users: "Tổng số người dùng",
-    activeUsers: "Người dùng đã đăng bài",
-    participation: "Tỷ lệ tham gia",
-    totalPosts: "Bài đăng trong kỳ",
-    ofUsers: "trên tổng người dùng",
-    havePosted: "đã tạo ít nhất một bài đăng",
-    engagement: "tỷ lệ tham gia tạo nội dung",
-    periodPosts: "bài đăng trong kỳ đã chọn",
-    monthlyTitle: "Hoạt động đăng bài theo tháng",
-    monthlySubtitle: "Số lượng bài đăng được tạo trong từng tháng",
-    posts: "Bài đăng",
-    selectedTotal: "Tổng bài đăng trong các tháng đang hiển thị",
-    statusTitle: "Phân bố trạng thái nội dung",
-    statusSubtitle: "Tỷ trọng bài đăng theo trạng thái hiện tại",
-    published: "Đã xuất bản",
-    draft: "Bản nháp",
-    archived: "Đã lưu trữ",
-    storytellingTitle: "Dữ liệu đang cho chúng ta biết điều gì?",
-    storytellingSubtitle:
-      "Mỗi phát hiện đều đi kèm diễn giải và giới hạn của dữ liệu.",
-    finding1Title: "Phần lớn người dùng đã đóng góp nội dung",
-    finding1:
-      "480 trong số 600 người dùng đã tạo ít nhất một bài đăng, tương đương tỷ lệ 80%.",
-    finding1Meaning:
-      "Diễn giải: hoạt động tạo nội dung xuất hiện ở một tỷ lệ lớn trong tập người dùng.",
-    finding1Limit:
-      "Giới hạn: từng đăng bài ít nhất một lần không đồng nghĩa người dùng vẫn đang hoạt động.",
-    finding2Title: "Một nhóm nhỏ tạo ra tỷ trọng nội dung đáng kể",
-    finding2:
-      "Nhóm 10% người tạo nội dung nhiều nhất đóng góp 38,67% tổng số bài đăng.",
-    finding2Meaning:
-      "Diễn giải: một nhóm tương đối nhỏ đóng góp phần đáng kể lượng nội dung.",
-    finding2Limit:
-      "Giới hạn: chỉ số này chưa giải thích được nguyên nhân nhóm đó đăng nhiều hơn.",
-    finding3Title: "Hoạt động đăng bài thay đổi theo thời gian",
-    questionsTitle: "Các câu hỏi kinh doanh cần phân tích",
-    questionsSubtitle:
-      "Quy trình phân tích thực tế bắt đầu từ câu hỏi, bằng chứng và bước tiếp theo.",
-    question: "Câu hỏi kinh doanh",
-    evidence: "Bằng chứng hiện có",
-    nextStep: "Phân tích tiếp theo",
-    q1: "Bao nhiêu người dùng có đóng góp nội dung?",
-    e1: "480 trong số 600 người dùng đã đăng ít nhất một bài.",
-    n1: "So sánh người dùng mới, quay lại và không hoạt động theo thời gian.",
-    q2: "Hoạt động tạo nội dung tập trung đến mức nào?",
-    e2: "Nhóm 10% người tạo nhiều nhất đóng góp 38,67% số bài.",
-    n2: "Tính các phân vị người tạo nội dung và so sánh nhóm tần suất đăng bài.",
-    q3: "Thời điểm nào có hoạt động đăng bài cao nhất?",
-    n3: "So sánh các tháng đầy đủ và kiểm tra tính mùa vụ trước khi kết luận.",
-    q4: "Điều gì xảy ra khi bản nháp chuyển thành bài xuất bản?",
-    e4: "Tỷ trọng trạng thái hiện tại là 70% đã xuất bản, 20% bản nháp và 10% lưu trữ.",
-    n4: "Dùng thời điểm thay đổi trạng thái để đo tỷ lệ xuất bản và thời gian chờ.",
-    qualityTitle: "Chất lượng dữ liệu và phương pháp",
-    qualitySubtitle:
-      "Xác định những gì dữ liệu hỗ trợ và không hỗ trợ trước khi đề xuất.",
-    source: "Nguồn dữ liệu",
-    sourceValue: "Bộ dữ liệu phân tích mô phỏng được tạo tự động",
-    scope: "Phạm vi dữ liệu",
-    completeness: "Khoảng thời gian",
-    caveat: "Lưu ý quan trọng",
-    caveatValue:
-      "Tháng mới nhất có thể chưa hoàn tất. Khi so sánh theo tháng, chỉ nên dùng các tháng đã hoàn tất.",
-    limitation: "Giới hạn phân tích",
-    limitationValue:
-      "Tỷ trọng trạng thái hiện tại không cho biết quá trình chuyển từ bản nháp sang xuất bản nếu thiếu thời điểm thay đổi trạng thái.",
-    workflow: "Quy trình của Data Analyst",
-    step1: "Xác định câu hỏi kinh doanh",
-    step2: "Kiểm tra dữ liệu và phạm vi",
-    step3: "Khám phá xu hướng và so sánh nhóm",
-    step4: "Giải thích phát hiện và giới hạn",
-    step5: "Đề xuất phân tích tiếp theo",
-    footer:
-      "Dự án portfolio · Dữ liệu mô phỏng · Phát hiện mang tính mô tả, không khẳng định quan hệ nhân quả",
-    themeLight: "Giao diện sáng",
-    themeDark: "Giao diện tối",
-    language: "Ngôn ngữ",
-    periodLabel: "Khoảng thời gian",
-    noData: "Không có dữ liệu theo tháng.",
-  },
-};
-
-const statusColors = ["#16a34a", "#f59e0b", "#64748b"];
-
-export default function Home() {
-  const [language, setLanguage] = useState<Language>("en");
-  const [theme, setTheme] = useState<Theme>("light");
-  const [period, setPeriod] = useState<Period>("all");
-
-  const t = translations[language];
-  const isDark = theme === "dark";
-
-  const filteredMonthlyPosts = useMemo(() => {
-    if (period === "all") return monthlyPosts;
-    return monthlyPosts.slice(-Number(period));
-  }, [period]);
-
-  const selectedPeriodTotal = filteredMonthlyPosts.reduce(
-    (sum, row) => sum + Number(row.posts || 0),
-    0
-  );
-
-  const formatNumber = (value: number) =>
-    new Intl.NumberFormat(language === "en" ? "en-US" : "vi-VN").format(value);
-
-  const formatPercent = (
-    value: number,
-    maximumFractionDigits = 1
-  ) =>
-    new Intl.NumberFormat(language === "en" ? "en-US" : "vi-VN", {
-      maximumFractionDigits,
-    }).format(value) + "%";
-
-  const totalUsers = progress.stats.analyticsUsers;
-  const participationRate = progress.stats.postingRate;
-  const usersWhoPosted = Math.round(
-    (totalUsers * participationRate) / 100
-  );
-
-  const statusData = [
-    {
-      name: t.published,
-      value: progress.stats.statusShares.published,
-    },
-    {
-      name: t.draft,
-      value: progress.stats.statusShares.draft,
-    },
-    {
-      name: t.archived,
-      value: progress.stats.statusShares.archived,
-    },
-  ];
-
-
-  const monthlyData = progress.monthlyPosts;
-  const latestMonth = monthlyData[monthlyData.length - 1];
-
-  // Tháng cuối cùng là tháng chưa hoàn tất nên không dùng để tìm đỉnh.
-  const completedMonthlyData = latestMonth
-    ? monthlyData.filter((row) => row.month < latestMonth.month)
-    : monthlyData;
-
-  const peakMonth = completedMonthlyData.length
-    ? completedMonthlyData.reduce((best, row) =>
-        row.posts > best.posts ? row : best
-      )
-    : undefined;
-
-  const formatMonthLabel = (month: string) =>
-    new Intl.DateTimeFormat(
-      language === "en" ? "en-US" : "vi-VN",
-      {
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      }
-    ).format(new Date(`${month}-01T00:00:00Z`));
-
-  const datasetScope =
-    language === "en"
-      ? `${formatNumber(totalUsers)} users · ${formatNumber(progress.stats.analyticsPosts)} posts`
-      : `${formatNumber(totalUsers)} người dùng · ${formatNumber(progress.stats.analyticsPosts)} bài đăng`;
-
-  const coverageRange = monthlyData.length
-    ? language === "en"
-      ? `${formatMonthLabel(monthlyData[0].month)}–${formatMonthLabel(monthlyData[monthlyData.length - 1].month)}`
-      : `Tháng ${Number(monthlyData[0].month.slice(5, 7))}/${monthlyData[0].month.slice(0, 4)}–tháng ${Number(monthlyData[monthlyData.length - 1].month.slice(5, 7))}/${monthlyData[monthlyData.length - 1].month.slice(0, 4)}`
-    : "—";
-
-  const primaryText = isDark ? "text-slate-100" : "text-slate-900";
-  const secondaryText = isDark ? "text-slate-400" : "text-slate-500";
-  const pageBackground = isDark
-    ? "bg-[#080d19] text-slate-100"
-    : "bg-slate-50 text-slate-900";
-
-  const navItems = [
-    { label: t.overview, href: "#overview", icon: LayoutDashboard },
-    { label: t.storytelling, href: "#storytelling", icon: TrendingUp },
-    { label: t.questions, href: "#questions", icon: Target },
-    { label: t.quality, href: "#quality", icon: ShieldCheck },
-  ];
-
-  const kpis = [
-    {
-      label: t.users,
-      value: formatNumber(totalUsers),
-      note: t.ofUsers,
-      icon: Users,
-      accent: "text-blue-500",
-      iconBg: isDark ? "bg-blue-500/10" : "bg-blue-50",
-    },
-    {
-      label: t.activeUsers,
-      value: formatNumber(usersWhoPosted),
-      note: t.havePosted,
-      icon: Activity,
-      accent: "text-emerald-500",
-      iconBg: isDark ? "bg-emerald-500/10" : "bg-emerald-50",
-    },
-    {
-      label: t.participation,
-      value: formatPercent(participationRate),
-      note: t.engagement,
-      icon: Target,
-      accent: "text-violet-500",
-      iconBg: isDark ? "bg-violet-500/10" : "bg-violet-50",
-    },
-    {
-      label: t.totalPosts,
-      value: formatNumber(selectedPeriodTotal),
-      note: t.periodPosts,
-      icon: FileText,
-      accent: "text-amber-500",
-      iconBg: isDark ? "bg-amber-500/10" : "bg-amber-50",
-    },
-  ];
-
-  const findings = [
-    {
-      number: "01",
-      title: t.finding1Title,
-      description:
-        language === "en"
-          ? `${formatNumber(usersWhoPosted)} of ${formatNumber(totalUsers)} users have created at least one post, giving the dataset a ${formatPercent(participationRate)} posting-user rate.`
-          : `${formatNumber(usersWhoPosted)} trong số ${formatNumber(totalUsers)} người dùng đã tạo ít nhất một bài đăng, tương đương tỷ lệ ${formatPercent(participationRate)}.`,
-      meaning: t.finding1Meaning,
-      limitation: t.finding1Limit,
-      icon: Users,
-      color: "text-blue-500",
-    },
-    {
-      number: "02",
-      title: t.finding2Title,
-      description:
-        language === "en"
-          ? `The top 10% of creators account for ${formatPercent(progress.stats.topCreatorShare, 2)} of all posts in the dataset.`
-          : `Nhóm 10% người tạo nội dung nhiều nhất đóng góp ${formatPercent(progress.stats.topCreatorShare, 2)} tổng số bài đăng.`,
-      meaning: t.finding2Meaning,
-      limitation: t.finding2Limit,
-      icon: Target,
-      color: "text-violet-500",
-    },
-    {
-      number: "03",
-      title: t.finding3Title,
-      description: peakMonth
-        ? language === "en"
-          ? `${formatMonthLabel(peakMonth.month)} recorded ${formatNumber(peakMonth.posts)} posts, the highest monthly count among the completed months shown.`
-          : `${formatMonthLabel(peakMonth.month)} ghi nhận ${formatNumber(peakMonth.posts)} bài đăng, cao nhất trong các tháng đã hoàn tất.`
-        : language === "en"
-          ? "No completed monthly data is available yet."
-          : "Chưa có dữ liệu tháng đã hoàn tất.",
-      meaning: peakMonth
-        ? language === "en"
-          ? `${formatMonthLabel(peakMonth.month)} is a useful period for further investigation of content activity.`
-          : `${formatMonthLabel(peakMonth.month)} là giai đoạn phù hợp để tìm hiểu sâu hơn về hoạt động nội dung.`
-        : language === "en"
-          ? "Review the monthly data after a complete month becomes available."
-          : "Hãy xem xét dữ liệu khi có tháng đã hoàn tất.",
-      limitation: latestMonth
-        ? language === "en"
-          ? `${formatMonthLabel(latestMonth.month)} may be incomplete and should not be compared as a full month.`
-          : `${formatMonthLabel(latestMonth.month)} có thể chưa hoàn tất, vì vậy không nên so sánh như một tháng đầy đủ.`
-        : language === "en"
-          ? "Check the completeness of the monthly data before comparing periods."
-          : "Cần kiểm tra độ đầy đủ của dữ liệu tháng trước khi so sánh.",
-      icon: TrendingUp,
-      color: "text-emerald-500",
-    },
-  ];
-
-  const businessQuestions = [
-    {
-      number: "01",
-      q: t.q1,
-      evidence:
-        language === "en"
-          ? `${formatNumber(usersWhoPosted)} of ${formatNumber(totalUsers)} users have posted at least once.`
-          : `${formatNumber(usersWhoPosted)} trong số ${formatNumber(totalUsers)} người dùng đã đăng ít nhất một bài.`,
-      next: t.n1,
-    },
-    {
-      number: "02",
-      q: t.q2,
-      evidence:
-        language === "en"
-          ? `The top 10% of creators produce ${formatPercent(progress.stats.topCreatorShare, 2)} of posts.`
-          : `Nhóm 10% người tạo nhiều nhất đóng góp ${formatPercent(progress.stats.topCreatorShare, 2)} số bài đăng.`,
-      next: t.n2,
-    },
-    {
-      number: "03",
-      q: t.q3,
-      evidence: peakMonth
-        ? language === "en"
-          ? `${formatMonthLabel(peakMonth.month)} has ${formatNumber(peakMonth.posts)} posts, the highest among completed months.`
-          : `${formatMonthLabel(peakMonth.month)} có ${formatNumber(peakMonth.posts)} bài đăng, cao nhất trong các tháng đã hoàn tất.`
-        : language === "en"
-          ? "No completed monthly data is available yet."
-          : "Chưa có dữ liệu tháng đã hoàn tất.",
-      next: t.n3,
-    },
-    {
-      number: "04",
-      q: t.q4,
-      evidence:
-        language === "en"
-          ? `Current status shares are ${formatPercent(progress.stats.statusShares.published, 0)} published, ${formatPercent(progress.stats.statusShares.draft, 0)} draft, and ${formatPercent(progress.stats.statusShares.archived, 0)} archived.`
-          : `Tỷ trọng trạng thái hiện tại là ${formatPercent(progress.stats.statusShares.published, 0)} đã xuất bản, ${formatPercent(progress.stats.statusShares.draft, 0)} bản nháp và ${formatPercent(progress.stats.statusShares.archived, 0)} đã lưu trữ.`,
-      next: t.n4,
-    },
-  ];
-
-  const workflowSteps = [t.step1, t.step2, t.step3, t.step4, t.step5];
-
-  return (
-    <main className={`min-h-screen ${pageBackground} transition-colors duration-200`}>
-      <div className="flex min-h-screen">
-        <aside
-          className={`hidden w-64 shrink-0 border-r px-5 py-7 lg:flex lg:flex-col ${
-            isDark ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-white"
-          }`}
-        >
-          <div className="mb-10 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
-              <BarChart3 size={23} />
-            </div>
-            <div>
-              <p className={`font-bold tracking-tight ${primaryText}`}>InsightLab</p>
-              <p className={`text-xs ${secondaryText}`}>Analytics Studio</p>
-            </div>
-          </div>
-
-          <p className={`mb-3 px-3 text-[10px] font-bold tracking-[0.18em] ${secondaryText}`}>
-            {t.workspace}
-          </p>
-
-          <nav className="space-y-1">
-            {navItems.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition ${
-                    index === 0
-                      ? "bg-blue-600 font-semibold text-white shadow-md shadow-blue-600/15"
-                      : isDark
-                        ? "text-slate-400 hover:bg-slate-900 hover:text-slate-100"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  }`}
-                >
-                  <Icon size={18} />
-                  <span>{item.label}</span>
-                  {index === 0 && <ChevronRight className="ml-auto" size={15} />}
-                </a>
-              );
-            })}
-          </nav>
-
-          <div className="mt-auto">
-            <div
-              className={`rounded-2xl border p-4 ${
-                isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-slate-50"
-              }`}
-            >
-              <div className="mb-3 flex items-center gap-2">
-                <Database size={17} className="text-blue-500" />
-                <span className={`text-sm font-semibold ${primaryText}`}>{t.sample}</span>
-              </div>
-              <p className={`text-xs leading-5 ${secondaryText}`}>
-                {datasetScope}
-              </p>
-              <div className="mt-3 flex items-center gap-2 text-xs text-emerald-500">
-                <CheckCircle2 size={14} />
-                <span>{language === "en" ? "Ready for exploration" : "Sẵn sàng phân tích"}</span>
-              </div>
-            </div>
-            <p className={`mt-5 text-xs ${secondaryText}`}>Portfolio v1.0</p>
-          </div>
-        </aside>
-
-        <div className="min-w-0 flex-1">
-          <header
-            className={`sticky top-0 z-20 border-b backdrop-blur-xl ${
-              isDark
-                ? "border-slate-800 bg-[#080d19]/90"
-                : "border-slate-200 bg-white/90"
-            }`}
-          >
-            <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 xl:px-9">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white lg:hidden">
-                  <BarChart3 size={21} />
-                </div>
-                <div>
-                  <p className={`text-sm font-semibold ${primaryText}`}>InsightLab</p>
-                  <p className={`text-xs ${secondaryText}`}>{t.portfolio}</p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <label className="sr-only" htmlFor="period-filter">
-                  {t.periodLabel}
-                </label>
-                <select
-                  id="period-filter"
-                  value={period}
-                  onChange={(event) => setPeriod(event.target.value as Period)}
-                  className={`rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-blue-500 ${
-                    isDark
-                      ? "border-slate-700 bg-slate-900 text-slate-200"
-                      : "border-slate-200 bg-white text-slate-700"
-                  }`}
-                >
-                  <option value="all">{t.allTime}</option>
-                  <option value="6">{t.last6}</option>
-                  <option value="3">{t.last3}</option>
-                </select>
-
-                <button
-                  type="button"
-                  onClick={() => setLanguage((current) => current === "en" ? "vi" : "en")}
-                  aria-label={t.language}
-                  className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
-                    isDark
-                      ? "border-slate-700 hover:bg-slate-800"
-                      : "border-slate-200 hover:bg-slate-100"
-                  }`}
-                >
-                  <Globe2 size={16} />
-                  {language === "en" ? "EN / VI" : "VI / EN"}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
-                  aria-label={isDark ? t.themeLight : t.themeDark}
-                  className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
-                    isDark
-                      ? "border-slate-700 hover:bg-slate-800"
-                      : "border-slate-200 hover:bg-slate-100"
-                  }`}
-                >
-                  {isDark ? <Sun size={16} /> : <Moon size={16} />}
-                  <span className="hidden sm:inline">
-                    {isDark ? t.themeLight : t.themeDark}
-                  </span>
-                </button>
-              </div>
-            </div>
-          </header>
-
-          <div className="mx-auto max-w-[1600px] space-y-8 px-4 py-7 sm:px-6 sm:py-9 xl:px-9">
-            <section id="overview">
-              <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                  <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-blue-500/10 px-3 py-1 text-[11px] font-bold tracking-wide text-blue-500">
-                      {t.portfolio}
-                    </span>
-                    <span
-                      className={`rounded-full border px-3 py-1 text-[11px] ${
-                        isDark
-                          ? "border-slate-700 text-slate-400"
-                          : "border-slate-200 text-slate-500"
-                      }`}
-                    >
-                      {t.sample}
-                    </span>
-                  </div>
-                  <h1 className={`text-3xl font-bold tracking-tight sm:text-4xl ${primaryText}`}>
-                    {t.title}
-                  </h1>
-                  <p className={`mt-3 max-w-3xl text-sm leading-6 sm:text-base ${secondaryText}`}>
-                    {t.subtitle}
-                  </p>
-                </div>
-
-                <div
-                  className={`flex items-center gap-3 rounded-xl border px-4 py-3 ${
-                    isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                  }`}
-                >
-                  <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${
-                    isDark ? "bg-slate-800" : "bg-slate-100"
-                  }`}>
-                    <Activity size={18} className="text-blue-500" />
-                  </div>
-                  <div>
-                    <p className={`text-xs ${secondaryText}`}>{t.lastUpdated}</p>
-                    <p className={`text-sm font-semibold ${primaryText}`}>
-                      {period === "all" ? t.allTime : period === "6" ? t.last6 : t.last3}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
-                {kpis.map((kpi) => {
-                  const Icon = kpi.icon;
-                  return (
-                    <article
-                      key={kpi.label}
-                      className={`rounded-2xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
-                        isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <p className={`text-sm font-medium ${secondaryText}`}>{kpi.label}</p>
-                          <p className={`mt-3 text-3xl font-bold tracking-tight ${primaryText}`}>
-                            {kpi.value}
-                          </p>
-                        </div>
-                        <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${kpi.iconBg} ${kpi.accent}`}>
-                          <Icon size={21} />
-                        </div>
-                      </div>
-                      <p className={`mt-4 text-xs leading-5 ${secondaryText}`}>{kpi.note}</p>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="grid gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(320px,0.9fr)]">
-              <article
-                className={`rounded-2xl border p-5 shadow-sm sm:p-6 ${
-                  isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}
-              >
-                <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className={`text-lg font-bold ${primaryText}`}>{t.monthlyTitle}</h2>
-                    <p className={`mt-1 text-sm ${secondaryText}`}>{t.monthlySubtitle}</p>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-blue-500/10 px-3 py-2 text-xs font-semibold text-blue-500">
-                    <BarChart3 size={15} />
-                    {t.posts}
-                  </div>
-                </div>
-
-                <div className="h-[300px] w-full">
-                  {filteredMonthlyPosts.length > 0 ? (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={filteredMonthlyPosts} margin={{ top: 8, right: 8, left: -18, bottom: 4 }}>
-                        <CartesianGrid
-                          strokeDasharray="3 3"
-                          vertical={false}
-                          stroke={isDark ? "#263244" : "#e2e8f0"}
-                        />
-                        <XAxis
-                          dataKey="month"
-                          axisLine={false}
-                          tickLine={false}
-                          tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
-                          dy={8}
-                        />
-                        <YAxis
-                          axisLine={false}
-                          tickLine={false}
-                          tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
-                          tickFormatter={(value) => formatNumber(Number(value))}
-                        />
-                        <Tooltip
-                          cursor={{ fill: isDark ? "#1e293b" : "#f1f5f9" }}
-                          contentStyle={{
-                            backgroundColor: isDark ? "#0f172a" : "#ffffff",
-                            border: `1px solid ${isDark ? "#334155" : "#e2e8f0"}`,
-                            borderRadius: 12,
-                            color: isDark ? "#f8fafc" : "#0f172a",
-                          }}
-                          labelStyle={{
-                            color: isDark ? "#f8fafc" : "#0f172a",
-                            fontWeight: 600,
-                            marginBottom: 4,
-                          }}
-                          formatter={(value) => [formatNumber(Number(value)), t.posts]}
-                        />
-                        <Bar
-                          dataKey="posts"
-                          name={t.posts}
-                          fill="#3b82f6"
-                          radius={[6, 6, 0, 0]}
-                          maxBarSize={44}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  ) : (
-                    <div className={`flex h-full items-center justify-center text-sm ${secondaryText}`}>
-                      {t.noData}
-                    </div>
-                  )}
-                </div>
-
-                <div
-                  className={`mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-4 ${
-                    isDark ? "border-slate-800" : "border-slate-100"
-                  }`}
-                >
-                  <p className={`text-xs ${secondaryText}`}>{t.selectedTotal}</p>
-                  <p className={`text-sm font-bold ${primaryText}`}>
-                    {formatNumber(selectedPeriodTotal)} {t.posts.toLowerCase()}
-                  </p>
-                </div>
-              </article>
-
-              <article
-                className={`rounded-2xl border p-5 shadow-sm sm:p-6 ${
-                  isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}
-              >
-                <div className="mb-3">
-                  <h2 className={`text-lg font-bold ${primaryText}`}>{t.statusTitle}</h2>
-                  <p className={`mt-1 text-sm ${secondaryText}`}>{t.statusSubtitle}</p>
-                </div>
-
-                <div className="relative h-[230px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={statusData}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={62}
-                        outerRadius={88}
-                        paddingAngle={4}
-                        stroke="none"
-                      >
-                        {statusData.map((entry, index) => (
-                          <Cell key={entry.name} fill={statusColors[index]} />
-                        ))}
-                      </Pie>
-                      <Tooltip
-                        formatter={(value) => [formatPercent(Number(value)), language === "en" ? "Share" : "Tỷ trọng"]}
-                        contentStyle={{
-                          backgroundColor: isDark ? "#0f172a" : "#ffffff",
-                          border: `1px solid ${isDark ? "#334155" : "#e2e8f0"}`,
-                          borderRadius: 12,
-                          color: isDark ? "#f8fafc" : "#0f172a",
-                        }}
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className={`text-3xl font-bold ${primaryText}`}>100%</span>
-                    <span className={`mt-1 text-xs ${secondaryText}`}>
-                      {language === "en" ? "All statuses" : "Tất cả trạng thái"}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  {statusData.map((item, index) => (
-                    <div key={item.name} className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full"
-                          style={{ backgroundColor: statusColors[index] }}
-                        />
-                        <span className={`text-sm ${secondaryText}`}>{item.name}</span>
-                      </div>
-                      <span className={`text-sm font-semibold ${primaryText}`}>
-                        {formatPercent(item.value)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            </section>
-
-            <section id="storytelling">
-              <div className="mb-5">
-                <div className="mb-2 flex items-center gap-2 text-blue-500">
-                  <TrendingUp size={18} />
-                  <span className="text-xs font-bold tracking-[0.16em]">
-                    {t.storytelling.toUpperCase()}
-                  </span>
-                </div>
-                <h2 className={`text-2xl font-bold tracking-tight ${primaryText}`}>
-                  {t.storytellingTitle}
-                </h2>
-                <p className={`mt-2 text-sm ${secondaryText}`}>{t.storytellingSubtitle}</p>
-              </div>
-
-              <div className="grid gap-4 xl:grid-cols-3">
-                {findings.map((finding) => {
-                  const Icon = finding.icon;
-                  return (
-                    <article
-                      key={finding.number}
-                      className={`rounded-2xl border p-5 sm:p-6 ${
-                        isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                      }`}
-                    >
-                      <div className="mb-5 flex items-center justify-between">
-                        <span className={`text-xs font-bold tracking-[0.16em] ${secondaryText}`}>
-                          FINDING {finding.number}
-                        </span>
-                        <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                          isDark ? "bg-slate-800" : "bg-slate-100"
-                        } ${finding.color}`}>
-                          <Icon size={20} />
-                        </div>
-                      </div>
-                      <h3 className={`text-base font-bold leading-6 ${primaryText}`}>
-                        {finding.title}
-                      </h3>
-                      <p className={`mt-3 text-sm leading-6 ${secondaryText}`}>
-                        {finding.description}
-                      </p>
-
-                      <div className={`mt-5 rounded-xl p-3.5 ${
-                        isDark ? "bg-slate-800/70" : "bg-slate-50"
-                      }`}>
-                        <p className={`text-xs font-semibold ${primaryText}`}>
-                          {language === "en" ? "Interpretation" : "Diễn giải"}
-                        </p>
-                        <p className={`mt-1.5 text-xs leading-5 ${secondaryText}`}>
-                          {finding.meaning}
-                        </p>
-                      </div>
-
-                      <div className="mt-4 flex items-start gap-2">
-                        <CircleHelp className="mt-0.5 shrink-0 text-amber-500" size={15} />
-                        <p className={`text-xs leading-5 ${secondaryText}`}>
-                          {finding.limitation}
-                        </p>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section id="questions">
-              <div className="mb-5">
-                <div className="mb-2 flex items-center gap-2 text-violet-500">
-                  <Target size={18} />
-                  <span className="text-xs font-bold tracking-[0.16em]">
-                    {t.questions.toUpperCase()}
-                  </span>
-                </div>
-                <h2 className={`text-2xl font-bold tracking-tight ${primaryText}`}>
-                  {t.questionsTitle}
-                </h2>
-                <p className={`mt-2 text-sm ${secondaryText}`}>{t.questionsSubtitle}</p>
-              </div>
-
-              <div className={`overflow-hidden rounded-2xl border ${
-                isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-              }`}>
-                <div className={`hidden grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-5 border-b px-6 py-4 md:grid ${
-                  isDark ? "border-slate-800 bg-slate-950/60" : "border-slate-100 bg-slate-50"
-                }`}>
-                  <p className={`text-xs font-bold uppercase tracking-wide ${secondaryText}`}>{t.question}</p>
-                  <p className={`text-xs font-bold uppercase tracking-wide ${secondaryText}`}>{t.evidence}</p>
-                  <p className={`text-xs font-bold uppercase tracking-wide ${secondaryText}`}>{t.nextStep}</p>
-                </div>
-
-                {businessQuestions.map((item) => (
-                  <div
-                    key={item.number}
-                    className={`grid gap-3 border-b p-5 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-5 md:px-6 ${
-                      isDark ? "border-slate-800" : "border-slate-100"
-                    }`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-xs font-bold text-blue-500">
-                        {item.number}
-                      </span>
-                      <div>
-                        <p className={`mb-1 text-[10px] font-bold uppercase tracking-wide md:hidden ${secondaryText}`}>
-                          {t.question}
-                        </p>
-                        <p className={`text-sm font-semibold leading-6 ${primaryText}`}>{item.q}</p>
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className={`mb-1 text-[10px] font-bold uppercase tracking-wide md:hidden ${secondaryText}`}>
-                        {t.evidence}
-                      </p>
-                      <p className={`text-sm leading-6 ${secondaryText}`}>{item.evidence}</p>
-                    </div>
-
-                    <div>
-                      <p className={`mb-1 text-[10px] font-bold uppercase tracking-wide md:hidden ${secondaryText}`}>
-                        {t.nextStep}
-                      </p>
-                      <div className="flex items-start gap-2">
-                        <ArrowUpRight className="mt-0.5 shrink-0 text-emerald-500" size={16} />
-                        <p className={`text-sm leading-6 ${secondaryText}`}>{item.next}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section id="quality">
-              <div className="mb-5">
-                <div className="mb-2 flex items-center gap-2 text-emerald-500">
-                  <ShieldCheck size={18} />
-                  <span className="text-xs font-bold tracking-[0.16em]">
-                    {t.quality.toUpperCase()}
-                  </span>
-                </div>
-                <h2 className={`text-2xl font-bold tracking-tight ${primaryText}`}>
-                  {t.qualityTitle}
-                </h2>
-                <p className={`mt-2 text-sm ${secondaryText}`}>{t.qualitySubtitle}</p>
-              </div>
-
-              <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-                <article className={`rounded-2xl border p-5 sm:p-6 ${
-                  isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}>
-                  <div className="space-y-5">
-                    {[
-                      { label: t.source, value: t.sourceValue, icon: Database },
-                      { label: t.scope, value: datasetScope, icon: Users },
-                      { label: t.completeness, value: coverageRange, icon: Activity },
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <div key={item.label} className="flex items-start gap-3">
-                          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                            isDark ? "bg-slate-800" : "bg-slate-100"
-                          }`}>
-                            <Icon size={18} className="text-blue-500" />
-                          </div>
-                          <div>
-                            <p className={`text-xs ${secondaryText}`}>{item.label}</p>
-                            <p className={`mt-1 text-sm font-semibold leading-6 ${primaryText}`}>
-                              {item.value}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  <div className={`mt-6 rounded-xl border p-4 ${
-                    isDark
-                      ? "border-amber-500/20 bg-amber-500/5"
-                      : "border-amber-200 bg-amber-50/70"
-                  }`}>
-                    <div className="flex items-center gap-2 text-amber-500">
-                      <CircleHelp size={17} />
-                      <p className="text-sm font-bold">{t.caveat}</p>
-                    </div>
-                    <p className={`mt-2 text-sm leading-6 ${secondaryText}`}>{t.caveatValue}</p>
-                  </div>
-
-                  <div className={`mt-3 rounded-xl border p-4 ${
-                    isDark
-                      ? "border-slate-700 bg-slate-800/50"
-                      : "border-slate-200 bg-slate-50"
-                  }`}>
-                    <p className={`text-sm font-bold ${primaryText}`}>{t.limitation}</p>
-                    <p className={`mt-2 text-sm leading-6 ${secondaryText}`}>{t.limitationValue}</p>
-                  </div>
-                </article>
-
-                <article className={`rounded-2xl border p-5 sm:p-6 ${
-                  isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}>
-                  <h3 className={`text-lg font-bold ${primaryText}`}>{t.workflow}</h3>
-                  <p className={`mt-1 text-sm ${secondaryText}`}>
-                    {language === "en"
-                      ? "A repeatable process for an internship or fresher project."
-                      : "Một quy trình có thể áp dụng cho dự án thực tập hoặc Fresher."}
-                  </p>
-
-                  <div className="mt-6 space-y-0">
-                    {workflowSteps.map((step, index) => (
-                      <div key={step} className="flex gap-4">
-                        <div className="flex flex-col items-center">
-                          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                            index === workflowSteps.length - 1
-                              ? "bg-emerald-500 text-white"
-                              : "bg-blue-600 text-white"
-                          }`}>
-                            {index === workflowSteps.length - 1 ? (
-                              <CheckCircle2 size={18} />
-                            ) : (
-                              index + 1
-                            )}
-                          </div>
-                          {index < workflowSteps.length - 1 && (
-                            <div className={`my-1 min-h-7 w-px flex-1 ${
-                              isDark ? "bg-slate-700" : "bg-slate-200"
-                            }`} />
-                          )}
-                        </div>
-                        <div className="pb-6 pt-1">
-                          <p className={`text-sm font-medium leading-6 ${primaryText}`}>{step}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </article>
-              </div>
-            </section>
-
-            <footer className={`border-t pt-5 ${
-              isDark ? "border-slate-800" : "border-slate-200"
-            }`}>
-              <div className="flex flex-col justify-between gap-2 pb-3 sm:flex-row sm:items-center">
-                <p className={`text-xs leading-5 ${secondaryText}`}>{t.footer}</p>
-                <a
-                  href="#overview"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-500 hover:text-blue-400"
-                >
-                  {t.overview}
-                  <ArrowDownRight size={14} />
-                </a>
-              </div>
-            </footer>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
-}
-```
-
-
----
-
 ## File: `mentor-web/src/data/analytics-kpi.snapshot.json`
 
 **Size:** 162 bytes | **Lines included:** 8 | **Secret values redacted:** 0
@@ -15080,6 +15384,370 @@ export default function Home() {
   ],
   "exclude": ["node_modules"]
 }
+```
+
+
+---
+
+## File: `practice/pandas_lesson2.py`
+
+**Size:** 6,930 bytes | **Lines included:** 354 | **Secret values redacted:** 0
+
+```python
+import pandas as pd
+
+from sqlalchemy import select
+
+from app.database import SessionLocal
+from app.models.user import User
+
+
+# ==========================================
+# 1. LOAD USERS FROM DATABASE
+# ==========================================
+
+with SessionLocal() as db:
+    users = db.scalars(
+        select(User)
+    ).all()
+
+
+# ==========================================
+# 2. CONVERT DATABASE DATA -> DATAFRAME
+# ==========================================
+
+data = []
+
+for user in users:
+    data.append(
+        {
+            "id": user.id,
+            "name": user.name,
+            "email": user.email,
+            "role": user.role,
+            "full_name": user.full_name,
+        }
+    )
+
+df = pd.DataFrame(data)
+
+
+# ==========================================
+# 3. SELECT ONE COLUMN
+# ==========================================
+
+print("\n========== ONE COLUMN ==========")
+
+print(df["name"])
+
+
+# ==========================================
+# 4. SELECT MULTIPLE COLUMNS
+# ==========================================
+
+print("\n========== MULTIPLE COLUMNS ==========")
+
+print(
+    df[
+        ["name", "email", "role"]
+    ]
+)
+
+
+print("\n========== NAME + FULL NAME ==========")
+
+print(
+    df[
+        ["name", "full_name"]
+    ]
+)
+
+# ==========================================
+# 5. FILTER BY ROLE
+# ==========================================
+
+print("\n========== FILTER: ROLE = USER ==========")
+
+users = df[df["role"] == "user"]
+
+print(users)
+
+# ==========================================
+# 6. FILTER NAME CONTAINS "SWAGGER"
+# ==========================================
+
+print("\n========== FILTER: NAME CONTAINS SWAGGER ==========")
+
+swagger_users = df[
+    df["name"].str.contains("Swagger", case=False, na=False)
+]
+
+print(swagger_users)
+
+
+# ==========================================
+# 7. COUNT SWAGGER USERS
+# ==========================================
+
+print("\n========== NUMBER OF SWAGGER USERS ==========")
+
+print(len(swagger_users))
+
+
+# ==========================================
+# 8. SORT BY NAME
+# ==========================================
+
+print("\n========== SORT BY NAME ==========")
+
+sorted_by_name = df.sort_values(
+    "name"
+)
+
+print(
+    sorted_by_name[
+        ["id", "name", "role"]
+    ]
+)
+
+
+# ==========================================
+# 9. SORT NAME DESCENDING
+# ==========================================
+
+print("\n========== SORT NAME DESCENDING ==========")
+
+sorted_by_name_desc = df.sort_values(
+    "name",
+    ascending=False
+)
+
+print(
+    sorted_by_name_desc[
+        ["id", "name"]
+    ]
+)
+
+
+# ==========================================
+# 10. SORT BY ID DESCENDING
+# ==========================================
+
+print("\n========== SORT BY ID DESCENDING ==========")
+
+latest_users = df.sort_values(
+    "id",
+    ascending=False
+)
+
+print(
+    latest_users[
+        ["id", "name", "email"]
+    ].head(10)
+)
+
+# ==========================================
+# 11. GROUP BY ROLE
+# ==========================================
+
+print("\n========== GROUP BY ROLE ==========")
+
+grouped_by_role = df.groupby("role")
+
+print(grouped_by_role)
+
+
+# ==========================================
+# 11. GROUP BY ROLE + SIZE
+# ==========================================
+
+print("\n========== USERS BY ROLE ==========")
+
+users_by_role = (
+    df.groupby("role")
+      .size()
+)
+
+print(users_by_role)
+
+
+# ==========================================
+# 12. GROUP BY ROLE + COUNT ID
+# ==========================================
+
+print("\n========== COUNT USERS BY ROLE ==========")
+
+user_count_by_role = (
+    df.groupby("role")["id"]
+      .count()
+)
+
+print(user_count_by_role)
+
+
+# ==========================================
+# 13. GROUP BY ROLE -> DATAFRAME
+# ==========================================
+
+print("\n========== USERS BY ROLE DATAFRAME ==========")
+
+users_by_role_df = (
+    df.groupby("role")
+      .size()
+      .reset_index(name="user_count")
+)
+
+print(users_by_role_df)
+
+
+# ==========================================
+# 11. USERS BY ROLE
+# ==========================================
+
+print("\n========== USERS BY ROLE ==========")
+
+users_by_role = (
+    df.groupby("role")
+      .size()
+)
+
+print(users_by_role)
+
+
+# ==========================================
+# 12. COUNT ID BY ROLE
+# ==========================================
+
+print("\n========== COUNT ID BY ROLE ==========")
+
+user_count_by_role = (
+    df.groupby("role")["id"]
+      .count()
+)
+
+print(user_count_by_role)
+
+
+# ==========================================
+# 13. USERS BY ROLE DATAFRAME
+# ==========================================
+
+print("\n========== USERS BY ROLE DATAFRAME ==========")
+
+users_by_role_df = (
+    df.groupby("role")
+      .size()
+      .reset_index(name="user_count")
+)
+
+print(users_by_role_df)
+
+
+# ==========================================
+# 14. VALUE COUNTS
+# ==========================================
+
+print("\n========== VALUE COUNTS ==========")
+
+role_counts = df["role"].value_counts()
+
+print(role_counts)
+
+
+# ==========================================
+# 15. GROUP BY FIRST LETTER OF NAME
+# ==========================================
+
+print("\n========== USERS BY FIRST LETTER ==========")
+
+users_by_first_letter = (
+    df["name"]
+      .str[0]
+      .value_counts()
+      .sort_index()
+)
+
+print(users_by_first_letter)
+
+
+# ==========================================
+# 16. GROUP BY FIRST LETTER - CASE INSENSITIVE
+# ==========================================
+
+print("\n========== FIRST LETTER CASE INSENSITIVE ==========")
+
+users_by_first_letter = (
+    df["name"]
+      .str[0]
+      .str.upper()
+      .value_counts()
+      .sort_index()
+)
+
+print(users_by_first_letter)
+
+# ==========================================
+# 14. VALUE COUNTS
+# ==========================================
+
+print("\n========== VALUE COUNTS ==========")
+
+role_counts = df["role"].value_counts()
+
+print(role_counts)
+
+
+# ==========================================
+# 15. FIRST LETTER OF NAME
+# ==========================================
+
+print("\n========== USERS BY FIRST LETTER ==========")
+
+users_by_first_letter = (
+    df["name"]
+      .str[0]
+      .str.upper()
+      .value_counts()
+      .sort_index()
+)
+
+print(users_by_first_letter)
+
+
+# ==========================================
+# 16. CHECK MISSING VALUES
+# ==========================================
+
+print("\n========== MISSING VALUES ==========")
+
+missing_values = df.isna().sum()
+
+print(missing_values)
+
+
+# ==========================================
+# 17. SMALL PRACTICE
+# ==========================================
+
+print("\n========== SWAGGER USERS SORTED ==========")
+
+swagger_users = df[
+    df["name"].str.contains("Swagger", case=False, na=False)
+]
+
+swagger_users = swagger_users.sort_values("name")
+
+print(swagger_users[["id", "name", "email"]])
+
+print("\n========== SWAGGER NAME COUNTS ==========")
+
+swagger_name_counts = swagger_users["name"].value_counts()
+
+print(swagger_name_counts)
+
+print("\n========== MISSING VALUES ==========")
+
+print(swagger_users.isna().sum())
 ```
 
 
@@ -15200,6 +15868,29 @@ alembic
 pytest-playwright
 pytest-html
 playwright
+```
+
+
+---
+
+## File: `streamlit_app/Dockerfile`
+
+**Size:** 225 bytes | **Lines included:** 13 | **Secret values redacted:** 0
+
+```dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "app.py", \
+     "--server.address=0.0.0.0", \
+     "--server.port=8501"]
 ```
 
 
